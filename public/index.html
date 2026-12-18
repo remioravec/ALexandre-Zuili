@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=ebb4143a">
+<link rel="stylesheet" href="/assets/site.css?v=d687fda1">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://drs-experience.com/le-moniteur/#guillaume","name":"Guillaume Léger","jobTitle":"Moniteur diplômé de pilotage","url":"https://drs-experience.com/le-moniteur/","description":"Moniteur de pilotage et fondateur de GL Coaching Racing, il accompagne les pilotes sur huit circuits français et belges au volant d'une Porsche 911 GT3 992.2 Touring.","worksFor":{"@type":"Organization","name":"GL Coaching Racing"},"knowsAbout":["Pilotage sur circuit","Coaching automobile","Trajectoires","Freinage","Porsche 911 GT3"],"telephone":"+33638685961","email":"guillaume60leger@gmail.com"},{"@type":"WebPage","@id":"https://drs-experience.com/le-moniteur/","name":"Le moniteur — Guillaume Léger","about":{"@id":"https://drs-experience.com/le-moniteur/#guillaume"},"inLanguage":"fr-FR","isPartOf":{"@type":"WebSite","url":"https://drs-experience.com/"},"primaryImageOfPage":{"@type":"ImageObject","caption":"Guillaume Léger au volant de la Porsche 911 GT3 992.2"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://drs-experience.com/"},{"@type":"ListItem","position":2,"name":"Le moniteur","item":"https://drs-experience.com/le-moniteur/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Le coaching est-il obligatoire ?","acceptedAnswer":{"@type":"Answer","text":"Le moniteur est présent sur toutes les formules : il fait partie de la prestation et son tarif est déjà compris dans le prix affiché."}},{"@type":"Question","name":"Faut-il de l'expérience du circuit ?","acceptedAnswer":{"@type":"Answer","text":"Non. Guillaume Léger adapte le rythme au niveau de chacun, du conducteur qui découvre la piste au pilote confirmé. Un permis B en cours de validité suffit."}},{"@type":"Question","name":"Sur quels circuits intervient-il ?","acceptedAnswer":{"@type":"Answer","text":"Sur huit circuits français et belges : Le Bugatti au Mans, Magny-Cours, Dijon-Prenois, Paul Ricard au Castellet, Spa-Francorchamps, La Ferté-Gaucher, Clastres et Les Écuyers."}}]}]}</script>
 </head>
@@ -279,21 +279,44 @@
   <div class="shell rise">
     <div class="sim-box">
       <div class="sim-side">
-        <span class="sim-lbl">1 — Votre circuit</span>
+        <span class="sim-lbl">1 &mdash; Votre voiture</span>
+<div class="sim-opts" id="simV"><label><input type="radio" name="simv" value="gt3" checked><span>Porsche 911 GT3</span></label><label><input type="radio" name="simv" value="bmw"><span>BMW</span></label></div>
+<span class="sim-lbl">2 &mdash; Votre circuit</span>
         <div class="sim-opts" id="simC"><label><input type="radio" name="simc" value="Le Bugatti — Le Mans" data-t="Tarif de référence" checked><span>Le Bugatti</span></label><label><input type="radio" name="simc" value="Magny-Cours" data-t="Tarif dédié"><span>Magny-Cours</span></label><label><input type="radio" name="simc" value="Dijon-Prenois" data-t="Tarif dédié"><span>Dijon-Prenois</span></label><label><input type="radio" name="simc" value="Paul Ricard — Le Castellet" data-t="Tarif Spa"><span>Paul Ricard</span></label><label><input type="radio" name="simc" value="Spa-Francorchamps" data-t="Tarif Spa"><span>Spa-Francorchamps</span></label><label><input type="radio" name="simc" value="La Ferté-Gaucher" data-t="Tarif de référence"><span>La Ferté-Gaucher</span></label><label><input type="radio" name="simc" value="Clastres" data-t="−25 % sur la référence"><span>Clastres</span></label><label><input type="radio" name="simc" value="Les Écuyers" data-t="−25 % sur la référence"><span>Les Écuyers</span></label></div>
-        <span class="sim-lbl">2 — Votre formule</span>
+        <span class="sim-lbl">3 &mdash; Votre formule</span>
         <div class="sim-opts dyn" id="simF"></div>
       </div>
       <div class="sim-side sim-out">
         <span class="sim-lbl">Votre demande</span>
-        <div class="r"><span class="k">Voiture</span><span class="v">911 GT3 992.2 Touring</span></div>
+        <div class="r"><span class="k">Voiture</span><span class="v" id="oV">911 GT3 992.2 Touring</span></div>
         <div class="r"><span class="k">Circuit</span><span class="v" id="oC">Le Bugatti — Le Mans</span></div>
         <div class="r"><span class="k">Formule</span><span class="v" id="oF">Découverte</span></div>
         <div class="r"><span class="k">Distance au volant</span><span class="v" id="oT">90 km</span></div>
         <div class="r"><span class="k">Compris</span><span class="v" id="oI">Coaching · carburant · inscription circuit</span></div>
         <div class="r tot"><span class="k">Tarif TTC</span><span class="v big" id="oP">2 430 €</span></div>
         <a class="btn btn-1" href="#reserver" id="simCta">Demander cette date</a>
-        <p class="sim-note">Aucun paiement en ligne. Nous confirmons la disponibilité de la 992.2 sous 24 heures.</p>
+        <p class="sim-note" id="simNote">Aucun paiement en ligne. Nous confirmons la disponibilit&eacute; de la 992.2 sous 24 heures.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ second véhicule ═══════════════════════════════════════════════════
+     Le mail de Guillaume du 08/12/2026 donne un prix d'entrée par circuit,
+     et rien d'autre. Ce bloc n'annonce donc que cela, et renvoie à la page
+     pour le reste. -->
+<section class="band alt2">
+  <div class="shell">
+    <div class="hd rise"><h2>Une seconde voiture</h2>
+      <p>La GT3 n'est plus seule&nbsp;: une BMW ouvre le circuit à un ticket d'entrée plus accessible.</p></div>
+    <div class="rise alt2-grid">
+      <div class="alt2-tx">
+        <ul class="liste">
+          <li><b>Dès 690&nbsp;€</b> à Clastres et aux Écuyers.</li>
+          <li><b>Dès 1&nbsp;690&nbsp;€</b> à Dijon-Prenois, au Bugatti et à Magny-Cours&nbsp;GP.</li>
+          <li>Les formules et les distances vous sont envoyées par retour.</li>
+        </ul>
+        <p class="pcta"><a class="btn btn-1" href="/experience-bmw/">Voir l'expérience BMW</a> <a class="btn btn-2" href="tel:+33638685961">06 38 68 59 61</a></p>
       </div>
     </div>
   </div>
@@ -745,7 +768,7 @@
     <span class="sig"><span class="big">DRS Experience</span><span class="sm"><span>Location Porsche GT3 992.2 sur circuit · © 2026</span></span></span>
     <nav>
       <a href="/stage-de-pilotage/">Stage de pilotage</a>
-      <a href="/location-porsche-gt3/">Louer la GT3</a>
+      <a href="/location-porsche-gt3/">Louer la GT3</a><a href="/experience-bmw/">Expérience BMW</a>
       <a href="/stage-de-pilotage/ile-de-france/">Près de Paris</a>
       <a href="/le-moniteur/">Le moniteur</a>
       <a href="/mentions-legales/">Mentions légales</a>
@@ -774,6 +797,6 @@
 </div>
 
 
-<script src="/assets/site.js?v=30975f41" defer></script>
+<script src="/assets/site.js?v=93cab859" defer></script>
 </body>
 </html>
