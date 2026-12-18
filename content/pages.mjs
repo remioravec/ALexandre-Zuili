@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+
 /**
  * Contenu des pages réelles. Un objet = une URL de la feuille ROADMAP CONTENU.
  *
@@ -36,7 +38,123 @@ const COMPRIS = `<ul class="liste">
   <li><b>La voiture pour vous seul</b> : une 911 GT3 992.2 Touring, pas une file d'attente.</li>
 </ul>`;
 
+/**
+ * ═══ Galerie BMW — Spyk Photo ═══
+ *
+ * Les cinq photos n'étaient PAS accessibles à la session du 18/12/2026 : ni
+ * dans le dépôt, ni dans le Drive, ni dans la boîte Gmail connectée (compte
+ * personnel, pas la boîte freelance). Le bloc ne s'écrit donc que si les
+ * fichiers sont là — à défaut, la page sort sans galerie plutôt qu'avec cinq
+ * images cassées.
+ *
+ * Pour la publier : déposer les cinq fichiers ci-dessous dans public/assets/,
+ * vérifier le crédit et les droits Spyk Photo, puis `npm run pages`.
+ */
+const PHOTOS_BMW = [
+  ['bmw-clastres-1.webp', "La BMW noire en piste à Clastres"],
+  ['bmw-clastres-2.webp', "La BMW noire à Clastres, vue de trois quarts avant"],
+  ['bmw-clastres-3.webp', "La BMW noire en virage sur le circuit de Clastres"],
+  ['bmw-clastres-4.webp', "La BMW noire à l'arrêt dans la voie des stands de Clastres"],
+  ['bmw-clastres-5.webp', "La BMW noire sur la ligne droite du circuit de Clastres"],
+];
+
+function galerieBmw() {
+  const presentes = PHOTOS_BMW.filter(([f]) => existsSync(new URL('../public/assets/' + f, import.meta.url)));
+  if (presentes.length === 0) return '';
+  const cartes = presentes
+    .map(
+      ([f, alt]) => `      <figure class="gal-ph"><img src="/assets/${f}" alt="${alt}" loading="lazy" width="1200" height="800"></figure>`,
+    )
+    .join('\n');
+  return `
+<section class="band">
+  <div class="shell">
+    <div class="hd rise"><h2>La voiture, à Clastres</h2></div>
+    <div class="gal rise">
+${cartes}
+    </div>
+    <p class="gal-cr">Photographies&nbsp;: <b>Spyk Photo</b>.</p>
+  </div>
+</section>`;
+}
+
 export const pages = [
+  /* ───────────────────── second véhicule : l'expérience BMW ───────────── */
+  {
+    url: '/experience-bmw/',
+    title: 'Expérience BMW sur circuit — dès 690 € | DRS Experience',
+    description:
+      "Rouler sur circuit au volant d'une BMW, avec DRS Experience : dès 690 € à Clastres et aux Écuyers, dès 1 690 € à Dijon-Prenois, au Bugatti et à Magny-Cours.",
+    fil: [{ nom: 'Expérience BMW' }],
+    service: {
+      nom: 'Expérience BMW sur circuit',
+      description: "Journée de conduite sur circuit au volant d'une BMW, en complément de la 911 GT3 992.2.",
+    },
+    corps: `
+<section class="band">
+  <div class="shell">
+    <p class="label rise">Second véhicule</p>
+    <h1 class="rise">L'expérience BMW sur circuit</h1>
+    <div class="brief rise">
+      <p>À côté de la <a href="/location-porsche-gt3/">911 GT3 992.2 Touring</a>, DRS Experience ouvre une seconde voiture&nbsp;: une <b>BMW</b>. Même circuits, même encadrement, un ticket d'entrée plus accessible&nbsp;— <b>dès 690&nbsp;€</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="shell">
+    <div class="hd rise"><h2>Les tarifs, circuit par circuit</h2>
+      <p>Prix d'entrée TTC, relevés auprès de Guillaume Léger le 8&nbsp;décembre 2026.</p></div>
+    <div class="rise tarifs">
+      <table>
+        <caption>Expérience BMW&nbsp;: prix d'entrée par circuit.</caption>
+        <thead><tr><th scope="col">Circuit</th><th scope="col">À partir de</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Clastres</th><td>690 €</td></tr>
+          <tr><th scope="row">Les Écuyers</th><td>690 €</td></tr>
+          <tr><th scope="row">Dijon-Prenois</th><td>1 690 €</td></tr>
+          <tr><th scope="row">Le Bugatti — Le Mans</th><td>1 690 €</td></tr>
+          <tr><th scope="row">Magny-Cours Grand Prix</th><td>1 690 €</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="rise texte">
+      <p><b>Les formules, les distances et le détail de ce qui est compris vous sont envoyés par retour.</b> Nous préférons vous donner le programme exact de la journée plutôt qu'une grille approximative&nbsp;: un appel suffit.</p>
+      <p>Les trois autres circuits de DRS Experience — <b>La Ferté-Gaucher</b>, <b>Paul Ricard</b> et <b>Spa-Francorchamps</b> — ne figurent pas encore à la carte BMW. Ils restent ouverts <a href="/location-porsche-gt3/">au volant de la GT3</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="shell">
+    <div class="hd rise"><h2>Deux voitures, un même cadre</h2></div>
+    <div class="rise texte">
+      <ul class="liste">
+        <li><b>Les mêmes circuits homologués</b>, de Clastres à Magny-Cours.</li>
+        <li><b>Le même interlocuteur</b>&nbsp;: <a href="/le-moniteur/">Guillaume Léger</a>, moniteur diplômé, fondateur de GL Coaching Racing.</li>
+        <li><b>Aucun paiement en ligne</b>&nbsp;: vous posez une option, nous confirmons la disponibilité avant tout engagement.</li>
+      </ul>
+      <p>La BMW s'adresse à qui veut <b>découvrir le circuit</b> sans viser d'emblée une GT3, ou <b>revenir rouler</b> plus souvent dans l'année. Pour la 992.2, tout est sur la page <a href="/location-porsche-gt3/">location de Porsche GT3 sur circuit</a>.</p>
+    </div>
+    <p class="pcta"><a class="btn btn-1" href="tel:+33638685961">06 38 68 59 61</a> <a class="btn btn-2" href="/#simulateur">Comparer les deux voitures</a></p>
+  </div>
+</section>
+${galerieBmw()}`,
+    faq: [
+      [
+        "Quel est le tarif de l'expérience BMW&nbsp;?",
+        "Le prix d'entrée est de <b>690 € TTC</b> à Clastres et aux Écuyers, et de <b>1 690 € TTC</b> à Dijon-Prenois, au Bugatti du Mans et à Magny-Cours Grand Prix. Le détail des formules et des distances vous est envoyé par retour.",
+      ],
+      [
+        'Sur quels circuits la BMW est-elle disponible&nbsp;?',
+        'Sur cinq circuits : Clastres, Les Écuyers, Dijon-Prenois, Le Bugatti au Mans et Magny-Cours Grand Prix. La Ferté-Gaucher, Paul Ricard et Spa-Francorchamps restent proposés au volant de la <a href="/location-porsche-gt3/">Porsche 911 GT3</a>.',
+      ],
+      [
+        'Quelle est la différence de prix avec la Porsche GT3&nbsp;?',
+        "À Clastres et aux Écuyers, la journée commence à 690 € en BMW contre 820 € en 911 GT3 992.2. À Dijon-Prenois, au Bugatti et à Magny-Cours, elle commence à 1 690 € en BMW contre 2 430 € en GT3.",
+      ],
+    ],
+  },
   /* ───────────────────────── silo : stage de pilotage ───────────────────── */
   {
     url: '/stage-de-pilotage/',
@@ -485,5 +603,116 @@ export const pages = [
       ['Proposez-vous du multivolant comme les autres organisateurs&nbsp;?',
        "Non. Nous n'avons qu'une voiture, la 911 GT3 992.2 Touring, et c'est délibéré : une seule voiture suivie par celui qui la prépare, pour que la progression soit mesurable d'un relais à l'autre."],
     ],
+  },
+  /* ───────────────────────── page légale ────────────────────────────────── */
+  {
+    url: '/mentions-legales/',
+    title: 'Mentions légales | DRS Experience',
+    description:
+      "Mentions légales du site drs-experience.com : éditeur, hébergeur, données collectées par le formulaire de réservation, cookies, droits des visiteurs.",
+    fil: [{ nom: 'Mentions légales' }],
+    /* La page reste hors index tant que l'identité de l'éditeur n'est pas
+       renseignée : mieux vaut une page légale non indexée qu'une page légale
+       incomplète référencée. À retirer dès que les champs sont remplis. */
+    noindex: true,
+    corps: `
+<section class="band">
+  <div class="shell">
+    <p class="label rise">Informations légales</p>
+    <h1 class="rise">Mentions légales</h1>
+    <div class="brief rise">
+      <p>Informations publiées en application de l'article 6 III de la loi n°&nbsp;2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique, et du règlement (UE) 2016/679 (RGPD).</p>
+      <p class="maj">Dernière mise à jour&nbsp;: 12 novembre 2026.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="shell">
+    <div class="hd rise"><h2>Éditeur du site</h2></div>
+    <div class="rise texte">
+      <p>Le site <b>drs-experience.com</b> est édité par&nbsp;:</p>
+      <ul class="liste">
+        <li><b>Dénomination sociale</b>&nbsp;: <b class="acompleter">à compléter</b></li>
+        <li><b>Forme juridique</b>&nbsp;: <b class="acompleter">à compléter</b></li>
+        <li><b>Capital social</b>&nbsp;: <b class="acompleter">à compléter</b></li>
+        <li><b>Siège social</b>&nbsp;: <b class="acompleter">à compléter</b></li>
+        <li><b>Immatriculation</b>&nbsp;: RCS et numéro SIREN — <b class="acompleter">à compléter</b></li>
+        <li><b>Numéro de TVA intracommunautaire</b>&nbsp;: <b class="acompleter">à compléter</b></li>
+        <li><b>Directeur de la publication</b>&nbsp;: <b class="acompleter">à compléter</b></li>
+        <li><b>Téléphone</b>&nbsp;: <a href="tel:+33638685961">06 38 68 59 61</a></li>
+        <li><b>Adresse électronique de contact</b>&nbsp;: <b class="acompleter">à compléter</b></li>
+      </ul>
+      <p>Les prestations de conduite accompagnée sur circuit sont encadrées par un moniteur professionnel&nbsp;: <b>Guillaume Léger</b>. Le détail de ses qualifications figure sur la page <a href="/le-moniteur/">Le moniteur</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="shell">
+    <div class="hd rise"><h2>Hébergeur</h2></div>
+    <div class="rise texte">
+      <p>Le site est hébergé par&nbsp;:</p>
+      <ul class="liste">
+        <li><b>Vercel Inc.</b></li>
+        <li>440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis</li>
+        <li>Contact publié pour les questions relatives aux données&nbsp;: <a href="mailto:privacy@vercel.com">privacy@vercel.com</a></li>
+      </ul>
+      <p class="src">Coordonnées relevées le 12 novembre 2026 sur <a href="https://vercel.com/legal/privacy-policy" rel="nofollow noopener">vercel.com/legal/privacy-policy</a> (mise à jour du 1<sup>er</sup> juin 2026). L'hébergeur ne publie pas de numéro de téléphone sur ses pages légales.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="shell">
+    <div class="hd rise"><h2>Propriété intellectuelle</h2></div>
+    <div class="rise texte">
+      <p>L'ensemble des éléments de ce site — textes, photographies, mise en page, code — est protégé par le droit d'auteur. Toute reproduction ou représentation, totale ou partielle, sans autorisation écrite préalable de l'éditeur est interdite.</p>
+      <p>Les marques et dénominations citées, notamment <b>Porsche</b> et les noms des circuits, appartiennent à leurs titulaires respectifs. Leur mention est strictement descriptive&nbsp;: elle sert à désigner le véhicule utilisé et les lieux où se déroulent les prestations, et n'implique ni partenariat, ni affiliation, ni approbation de la part de ces titulaires.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="shell">
+    <div class="hd rise"><h2>Données personnelles</h2></div>
+    <div class="rise texte">
+      <p><b>Ce que le formulaire de réservation collecte.</b> Prénom, nom, adresse électronique, numéro de téléphone, expérience du circuit, souplesse sur la date, nombre d'accompagnants, et le message libre que vous choisissez d'écrire. Aucun autre champ n'est demandé, et aucune donnée bancaire ne transite par ce site&nbsp;: la demande de réservation ne déclenche aucun paiement en ligne.</p>
+      <p><b>Pourquoi.</b> Traiter votre demande de réservation, vous recontacter pour la confirmer, et organiser la journée sur le circuit. Base légale&nbsp;: l'exécution du contrat, ou les mesures précontractuelles prises à votre demande (article 6.1.b du RGPD).</p>
+      <p><b>À qui elles sont transmises.</b> Aux seuls prestataires techniques nécessaires au traitement de la demande&nbsp;:</p>
+      <ul class="liste">
+        <li><b>Notion Labs, Inc.</b> (États-Unis) — enregistrement de la demande de réservation&nbsp;;</li>
+        <li><b>Google</b> — inscription de la journée à l'agenda et envoi des courriels de confirmation&nbsp;;</li>
+        <li><b>Upstash, Inc.</b> — limitation technique des envois abusifs&nbsp;;</li>
+        <li><b>Vercel Inc.</b> — hébergement du site et journaux techniques.</li>
+      </ul>
+      <p>Ces prestataires sont établis hors de l'Union européenne ou y recourent à des infrastructures situées hors de l'Union&nbsp;: vos données font donc l'objet d'un transfert hors UE, encadré par les clauses contractuelles types de la Commission européenne.</p>
+      <p><b>Protection contre les abus.</b> Pour empêcher l'envoi massif de fausses demandes, votre adresse IP et votre adresse électronique sont comptabilisées de façon temporaire&nbsp;: au plus 5 envois par adresse IP sur 10 minutes et 3 par adresse électronique sur une heure. Ces compteurs expirent d'eux-mêmes au terme de ces durées.</p>
+      <p><b>Durée de conservation</b> de la demande de réservation&nbsp;: <b class="acompleter">à compléter</b>.</p>
+      <p><b>Vos droits.</b> Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité sur vos données. Pour les exercer, écrivez à l'adresse de contact indiquée plus haut. Vous pouvez également introduire une réclamation auprès de la <a href="https://www.cnil.fr" rel="nofollow noopener">CNIL</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="shell">
+    <div class="hd rise"><h2>Cookies et mesure d'audience</h2></div>
+    <div class="rise texte">
+      <p>Au 12 novembre 2026, <b>ce site ne dépose aucun cookie de mesure d'audience ni de publicité</b>&nbsp;: aucun outil de statistiques n'y est actif, et aucun consentement n'est donc demandé.</p>
+      <p>Si une mesure d'audience est ajoutée plus tard, elle sera soumise à votre consentement préalable, recueilli par un bandeau, et refusée par défaut jusqu'à ce que vous l'acceptiez. Cette page sera mise à jour en conséquence.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="shell">
+    <div class="hd rise"><h2>Médiation de la consommation et litiges</h2></div>
+    <div class="rise texte">
+      <p>Conformément à l'article L.&nbsp;612-1 du code de la consommation, tout consommateur a le droit de recourir gratuitement à un médiateur de la consommation en vue de la résolution amiable d'un litige l'opposant à un professionnel. Médiateur compétent pour l'éditeur&nbsp;: <b class="acompleter">à compléter</b>.</p>
+      <p>Le présent site est soumis au droit français.</p>
+    </div>
+  </div>
+</section>
+`,
   },
 ];

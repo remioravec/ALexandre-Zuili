@@ -48,6 +48,36 @@ export const GRILLE = {
   ],
 } as const satisfies Record<Palier, ReadonlyArray<readonly [number, number]>>;
 
+/**
+ * ═══ Second véhicule : l'expérience BMW ═══
+ *
+ * Source unique : le mail de Guillaume Léger du 08/12/2026, relayé par Rémi
+ * le 18/12/2026. Il donne un PRIX D'ENTRÉE par circuit, et rien d'autre :
+ * ni distances, ni formules, ni ce qui est compris.
+ *
+ * C'est pourquoi ce module expose `DEPUIS_BMW` et pas une grille : le moteur
+ * de réservation valide `km` contre la grille du palier et refuserait tout
+ * autre chiffre. Brancher la BMW sur le tunnel demande sa grille distance /
+ * prix — tant qu'elle manque, la BMW se demande par téléphone et le site
+ * n'affiche que ce qui est su.
+ *
+ * Les trois circuits absents (La Ferté-Gaucher, Paul Ricard, Spa) ne sont pas
+ * dans le mail : ils ne sont donc pas annoncés en BMW.
+ */
+export const DEPUIS_BMW: Partial<Record<SlugCircuit, number>> = {
+  clastres: 690,
+  'les-ecuyers': 690,
+  'dijon-prenois': 1690,
+  'le-mans-bugatti': 1690,
+  'magny-cours': 1690,
+};
+
+/** Désignation publique du véhicule. Les photos sont annoncées « BMW F30
+ *  noire » ; la désignation exacte n'a pas pu être vérifiée (ni le mail ni
+ *  les fichiers n'étaient accessibles à la session du 18/12/2026), donc le
+ *  site écrit « BMW » et rien de plus. Préciser ici une fois confirmé. */
+export const MODELE_BMW = 'BMW';
+
 export const NOM_FORMULE: Record<number, string> = {
   50: 'Initiation',
   70: 'Découverte',

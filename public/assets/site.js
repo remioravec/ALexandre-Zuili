@@ -29,6 +29,25 @@
     }
     return {offres, compris, eur, palier};
   })();
+
+  /* ═══ second véhicule : l'expérience BMW ═══════════════════════════════
+     Le mail de Guillaume du 08/12/2026 donne un PRIX D'ENTRÉE par circuit,
+     et rien d'autre : ni distances, ni formules, ni ce qui est compris.
+     On affiche donc « dès X € » et on dit que le détail part par retour —
+     plutôt qu'une grille inventée. Les trois circuits absents du mail
+     (La Ferté-Gaucher, Paul Ricard, Spa) ne sont pas annoncés en BMW.
+     Miroir de DEPUIS_BMW dans src/lib/circuits.ts, qui fait autorité. */
+  window.BMW = (function(){
+    const DEPUIS = {
+      'Clastres':690, 'Les Écuyers':690,
+      'Dijon-Prenois':1690, 'Le Bugatti — Le Mans':1690, 'Magny-Cours':1690
+    };
+    return {
+      nom:'BMW',
+      depuis: function(c){ return DEPUIS[c] || null; },
+      couvre: function(c){ return DEPUIS[c] !== undefined; }
+    };
+  })();
 })();
 
 /* ── bloc 2 ───────────────────────────────────────────────────────── */
@@ -84,9 +103,36 @@
     hero.addEventListener('mouseleave',()=>{deck.style.setProperty('--ry','0deg');deck.style.setProperty('--rx','0deg');});
   }
 
-  const simC=document.getElementById('simC'),simF=document.getElementById('simF');
+  const simC=document.getElementById('simC'),simF=document.getElementById('simF'),
+        simV=document.getElementById('simV');
+  function vehicule(){
+    const v=simV&&simV.querySelector('input:checked');
+    return v?v.value:'gt3';
+  }
+  /* En BMW, les circuits sans prix connu sont grisés plutôt que masqués :
+     le visiteur voit que le circuit existe, et qu'il se demande. */
+  function simCircuits(){
+    const bmw=vehicule()==='bmw';
+    const labels=[].slice.call(simC.querySelectorAll('label'));
+    let courantFerme=false;
+    labels.forEach(function(l){
+      const i=l.querySelector('input'),ouvert=!bmw||BMW.couvre(i.value);
+      l.classList.toggle('ferme',!ouvert);
+      i.disabled=!ouvert;
+      if(i.checked&&!ouvert)courantFerme=true;
+    });
+    if(courantFerme){
+      const libre=simC.querySelector('input:not([disabled])');
+      if(libre)libre.checked=true;
+    }
+  }
   function simOptions(){
     const c=simC.querySelector('input:checked').value;
+    if(vehicule()==='bmw'){
+      simF.innerHTML='<p class="sim-dem">Les formules et les distances de la BMW '+
+        'se d\u00e9finissent avec nous\u00a0: nous vous envoyons le d\u00e9tail par retour.</p>';
+      return;
+    }
     const o=GT3.offres(c);
     const garde=simF.querySelector('input:checked');
     const km=garde?parseInt(garde.value,10):null;
@@ -99,6 +145,27 @@
   }
   function sync(){
     const c=simC.querySelector('input:checked').value;
+    const cta=document.getElementById('simCta');
+    if(vehicule()==='bmw'){
+      const d=BMW.depuis(c);
+      document.getElementById('oV').textContent='BMW';
+      document.getElementById('oC').textContent=c;
+      document.getElementById('oF').textContent='\u00c0 d\u00e9finir avec nous';
+      document.getElementById('oT').textContent='\u2014';
+      document.getElementById('oI').textContent='D\u00e9tail envoy\u00e9 par retour';
+      document.getElementById('oP').textContent=d?('d\u00e8s '+GT3.eur(d)):'Nous consulter';
+      /* Le tunnel valide la distance contre la grille GT3 : une demande BMW
+         n'a donc rien à y faire tant que sa grille manque. Le bouton appelle. */
+      cta.textContent='Appeler pour l\u2019exp\u00e9rience BMW';
+      cta.setAttribute('href','tel:+33638685961');
+      document.getElementById('simNote').textContent=
+        'Aucun paiement en ligne. Les formules BMW se d\u00e9finissent par t\u00e9l\u00e9phone.';
+      return;
+    }
+    cta.setAttribute('href','#reserver');
+    document.getElementById('oV').textContent='911 GT3 992.2 Touring';
+    document.getElementById('simNote').textContent=
+      'Aucun paiement en ligne. Nous confirmons la disponibilit\u00e9 de la 992.2 sous 24 heures.';
     const km=parseInt(simF.querySelector('input:checked').value,10);
     const x=GT3.offres(c).find(v=>v.km===km)||GT3.offres(c)[0];
     document.getElementById('oC').textContent=c;
@@ -111,7 +178,8 @@
   if(simC&&simF){
     simC.addEventListener('change',()=>{simOptions();sync();});
     simF.addEventListener('change',sync);
-    simOptions();sync();
+    if(simV)simV.addEventListener('change',()=>{simCircuits();simOptions();sync();});
+    simCircuits();simOptions();sync();
   }
 })();
 
@@ -472,10 +540,18 @@
 
     /* tous les CTA de réservation ouvrent le tunnel */
     document.querySelectorAll('a[href="#reserver"],a[href="/reservation/"]').forEach(a=>{
-      a.addEventListener('click',e=>{e.preventDefault();
+      a.addEventListener('click',e=>{
+        /* En BMW le bouton du configurateur devient un appel : le laisser
+           ouvrir le tunnel enverrait une demande au tarif de la GT3. */
+        const v=document.querySelector('#simV input:checked');
+        if(a.id==='simCta'&&v&&v.value==='bmw') return;
+        e.preventDefault();
         const s=document.getElementById('simC'),g=document.getElementById('simF');
         const pre={};
-        if(s&&g&&a.id==='simCta'){pre.circuit=s.querySelector('input:checked').value;pre.km=g.querySelector('input:checked').value;}
+        if(s&&g&&a.id==='simCta'&&g.querySelector('input:checked')){
+          pre.circuit=s.querySelector('input:checked').value;
+          pre.km=g.querySelector('input:checked').value;
+        }
         openRV(pre);});
     });
     /* Les pages réelles pointent « /#reserver » : sans cela, le visiteur
