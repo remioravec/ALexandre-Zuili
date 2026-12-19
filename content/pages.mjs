@@ -39,23 +39,26 @@ const COMPRIS = `<ul class="liste">
 </ul>`;
 
 /**
- * ═══ Galerie BMW — Spyk Photo ═══
+ * ═══ Photos de la M3 — Spyk Photo ═══
  *
- * Les cinq photos n'étaient PAS accessibles à la session du 18/12/2026 : ni
- * dans le dépôt, ni dans le Drive, ni dans la boîte Gmail connectée (compte
- * personnel, pas la boîte freelance). Le bloc ne s'écrit donc que si les
- * fichiers sont là — à défaut, la page sort sans galerie plutôt qu'avec cinq
- * images cassées.
+ * Roulage du 5 décembre 2026 à Clastres (journée JourneeCircuit.fr).
+ * L'archive livrée par le photographe contient TROIS photos de la voiture :
+ * les deux autres fichiers (IMG_0000, img_00000) sont les encarts publicitaires
+ * du photographe, écartés.
  *
- * Pour la publier : déposer les cinq fichiers ci-dessous dans public/assets/,
- * vérifier le crédit et les droits Spyk Photo, puis `npm run pages`.
+ * DROITS : le site de Spyk Photo réserve l'illustration d'un site
+ * professionnel aux détenteurs d'un certificat de cession. Rémi a confirmé
+ * le 19/12/2026 que l'accord est détenu. Le filigrane « SPYK PHOTO » est
+ * CONSERVÉ volontairement — l'enlever serait une dénaturation — et le crédit
+ * est porté sous la galerie.
+ *
+ * Le bloc ne s'écrit que si les fichiers sont là : à défaut, la page sort
+ * sans galerie plutôt qu'avec des images cassées.
  */
 const PHOTOS_BMW = [
-  ['bmw-clastres-1.webp', "La BMW M3 noire en piste à Clastres"],
-  ['bmw-clastres-2.webp', "La BMW M3 noire à Clastres, vue de trois quarts avant"],
-  ['bmw-clastres-3.webp', "La BMW M3 noire en virage sur le circuit de Clastres"],
-  ['bmw-clastres-4.webp', "La BMW M3 noire à l'arrêt dans la voie des stands de Clastres"],
-  ['bmw-clastres-5.webp', "La BMW M3 noire sur la ligne droite du circuit de Clastres"],
+  ['bmw-clastres-1.webp', "La BMW M3 de DRS Expérience, noire à bandes bleues, de trois quarts avant sur le circuit de Clastres"],
+  ['bmw-clastres-2.webp', "La BMW M3 de DRS Expérience lancée en ligne droite sur le circuit de Clastres"],
+  ['bmw-clastres-3.webp', "L'arrière de la BMW M3 en appui dans un virage de Clastres, badge M3 et quatre sorties d'échappement"],
 ];
 
 /** Présentes seulement : rien n'est écrit pour un fichier absent. */
@@ -66,16 +69,17 @@ function photosBmw() {
 /**
  * Image d'en-tête, au gabarit des autres pages réelles (`.duo flat rise`).
  * La première photo Spyk en tient lieu. Tant qu'elle manque, la page sort
- * SANS image : aucune photo du site ne montre la BMW — toutes montrent la
- * 911, légende du circuit incrustée — et en mettre une ici tromperait.
+ * SANS image : aucune autre photo du site ne montre la M3 — toutes montrent
+ * la 911 — et en mettre une ici tromperait.
+ * 16/9 : c'est le format natif des fichiers (5184 × 2916), donc aucun recadrage.
  */
 function heroBmw() {
   const [premiere] = photosBmw();
   if (!premiere) return '';
   const [f, alt] = premiere;
   return `
-    <div class="duo flat rise" style="aspect-ratio:3/2;max-width:760px">
-      <img src="/assets/${f}" alt="${alt}" width="1200" height="800" loading="lazy">
+    <div class="duo flat rise" style="aspect-ratio:16/9">
+      <img src="/assets/${f}" alt="${alt}" width="1600" height="900" fetchpriority="high">
     </div>`;
 }
 
@@ -84,15 +88,18 @@ function galerieBmw() {
   if (presentes.length === 0) return '';
   const cartes = presentes
     .map(
-      ([f, alt]) => `      <figure class="gal-ph"><img src="/assets/${f}" alt="${alt}" loading="lazy" width="1200" height="800"></figure>`,
+      ([f, alt]) => `      <figure class="gal-ph"><img src="/assets/${f}" alt="${alt}" loading="lazy" width="1200" height="675"></figure>`,
     )
     .join('\n');
+  /* `gal-${n}` : à deux photos, la grille passe en deux colonnes égales —
+     sans quoi la première occuperait deux colonnes sur trois et laisserait
+     un trou. */
   return `
-<section class="band">
+<section class="band" style="background:var(--oak-deep);border-block:1px solid var(--line)">
   <div class="shell">
     <div class="hd rise"><h2>La voiture, à Clastres</h2>
-      <p>Photographies prises lors d'un roulage sur le circuit.</p></div>
-    <div class="gal rise">
+      <p>Photographies prises le 5&nbsp;décembre 2026, lors d'un roulage sur le circuit.</p></div>
+    <div class="gal gal-${presentes.length} rise">
 ${cartes}
     </div>
     <p class="gal-cr">Photographies&nbsp;: <b>Spyk Photo</b>.</p>

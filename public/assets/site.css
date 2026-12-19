@@ -1227,87 +1227,6 @@ body.page .crumb{margin-top:var(--h-top)}
 .pick label.ferme .face .rd{display:none}
 .pick label.ferme .face::after{content:"Nous consulter";margin-left:auto;flex:none;font-family:var(--data);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(234,230,218,.72);white-space:nowrap}
 
-/* ═══ bandeau de saison ══════════════════════════════════════════════════
-   Il se place dans le flux, juste sous l'en-tête fixe, dont la hauteur est
-   lue dans --h-top : aucune valeur recopiée.
-   - `.bandeau + .crumb` annule la marge de la miette, sinon les deux
-     compensations du header s'additionnent sur les pages réelles ;
-   - `.bandeau ~ .view .open` rend au héros l'air qu'il avait, sans les
-     96 px qui ne servaient qu'à passer sous l'en-tête.
-   Masquer le bandeau le retire du DOM : les deux règles ci-dessus cessent
-   alors de s'appliquer et les marges d'origine reviennent seules.
-
-   RESPONSIVE. Première version : 200 px de haut à 390 px, sur trois lignes,
-   la croix seule sur la dernière. Deux causes — la croix restait dans le
-   flux, et `.btn{min-height:54px}` écrasait le padding réduit. D'où :
-   croix en position absolue, bouton au gabarit compact de `.mpromo .btn`,
-   texte qui se rétrécit au lieu de pousser l'appel à l'action à la ligne,
-   et sous 640 px une phrase courte, sans téléphone (le bouton d'appel
-   flottant est déjà là) ni question. */
-.bandeau{position:relative;margin-top:var(--h-top);background:var(--accent-soft);border-bottom:1px solid var(--accent-line)}
-.bandeau .shell{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;
-  padding-top:10px;padding-bottom:10px;padding-right:calc(var(--pad) + 34px)}
-.bandeau-tx{flex:1 1 300px;min-width:0;margin:0;font-size:14.5px;line-height:1.45;color:var(--bone)}
-.bandeau-tx b{font-family:var(--data);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-.bandeau-tx .sep{margin:0 9px;color:rgba(234,230,218,.38)}
-.bandeau .d-court{display:none}
-.bandeau-cta{flex:0 0 auto;display:flex;align-items:center;gap:14px;margin-left:auto}
-.bandeau .btn-1{min-height:44px;padding:0 18px;font-size:11px}
-.bandeau-tel{font-family:var(--data);font-size:13px;letter-spacing:.06em;color:var(--bone-dim);text-decoration:none;white-space:nowrap}
-.bandeau-tel:hover{color:var(--bone)}
-.bandeau-x{position:absolute;top:50%;transform:translateY(-50%);right:max(8px,calc(var(--pad) - 12px));
-  width:34px;height:34px;display:grid;place-items:center;background:none;border:1px solid transparent;
-  color:var(--bone-dim);font-size:20px;line-height:1;cursor:pointer}
-.bandeau-x:hover{color:var(--bone);border-color:var(--line)}
-.bandeau-x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-/* Décor de fin d'année. LA REMISE DE 10 % A ÉTÉ RETIRÉE le 19/12/2026 à
-   la demande de Rémi : il ne reste que le père Noël. Il est masqué par
-   `hidden` dans le HTML et n'apparaît que si le JS retire cet attribut et
-   pose `.offre`, ce qu'il ne fait qu'avant l'échéance — donc il s'efface
-   seul le 25 décembre, sans intervention. La règle d'affichage reste
-   portée par `.bandeau.offre`, car un `display` l'emporterait sur
-   `[hidden]`. */
-/* `display:none` écrit noir sur blanc : l'attribut `hidden` du HTML ne
-   masque PAS un élément SVG — la règle d'agent utilisateur `[hidden]`
-   ne vise que les éléments HTML. Sans cette ligne la voiture restait
-   affichée après l'échéance, et dès avant l'exécution du JS. Mesuré,
-   pas supposé. */
-.bandeau-noel{display:none;width:76px;height:28px;vertical-align:-8px;margin-right:12px}
-/* Dans le flux du texte, et non élément flex : en élément flex il
-   s'emparait d'une ligne entière sous 860 px, 29 px de bandeau pour
-   une voiture de 21. */
-.bandeau.offre .bandeau-noel{display:inline-block}
-body.page .bandeau + .crumb{margin-top:0}
-.bandeau ~ .view .open{padding-top:clamp(30px,5vw,56px)}
-@media(max-width:860px){
-  .bandeau-q{display:none}
-  .bandeau-tx{flex-basis:100%}
-  /* Le texte prend toute la ligne : l'appel à l'action descend d'une
-     ligne, et sans ceci `margin-left:auto` l'enverrait seul à droite,
-     désaligné du texte au-dessus. */
-  .bandeau-cta{margin-left:0}
-}
-@media(max-width:640px){
-  .bandeau .shell{gap:8px 14px;padding-top:9px;padding-bottom:9px}
-  .bandeau-tx{font-size:13.5px}
-  .bandeau .d-long{display:none}
-  .bandeau .d-court{display:inline}
-  /* La voiture rétrécit plutôt que de disparaître : elle coûte alors
-     56 px sur la première ligne, pas une ligne entière. */
-  .bandeau-noel{width:56px;height:21px;vertical-align:-6px;margin-right:9px}
-  .bandeau-tel{display:none}
-  .bandeau ~ .view .open{padding-top:26px}
-}
-/* Sous 380 px — iPhone SE et compagnie — chaque ligne compte : la
-   mention « Saison 2027 » part, car « jusqu'en octobre 2027 » dit déjà
-   l'année, et la voiture rétrécit encore. */
-@media(max-width:380px){
-  .bandeau-tx{font-size:13px}
-  .bandeau.offre .bandeau-sz{display:none}
-  .bandeau.offre .bandeau-tx .sep{display:none}
-  .bandeau-noel{width:48px;height:18px;vertical-align:-5px;margin-right:8px}
-}
-
 /* ═══ vidéos Instagram de Guillaume Léger ═════════════════════════════════
    Lecture au clic. La vignette est servie par le site ; l'iframe Instagram
    n'est créée qu'à l'ouverture, donc aucune requête ne part chez Instagram
@@ -1388,8 +1307,13 @@ body.page .bandeau + .crumb{margin-top:0}
    Deux cartes de même largeur et de même traitement : aucune des deux ne
    doit paraître la version au rabais de l'autre. */
 .duos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.8vw,24px);align-items:stretch}
+.vcar-ph{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--oak-deep);border-bottom:1px solid var(--line)}
+.vcar-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,26,22,.55),rgba(20,26,22,0) 62%)}
+.vcar-ph img{transition:transform 1.1s cubic-bezier(.2,.7,.25,1)}
+.vcar:hover .vcar-ph img{transform:scale(1.04)}
 .vcar{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--oak-deep);
-  padding:clamp(22px,2.4vw,34px);min-width:0}
+  min-width:0;overflow:hidden}
+.vcar-bd{display:flex;flex-direction:column;flex:1 1 auto;padding:clamp(22px,2.4vw,34px)}
 .vlbl{font-family:var(--data);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
   color:var(--bone-dim);margin-bottom:10px}
 .vcar h3{font-family:var(--display);font-weight:700;font-stretch:112%;text-transform:uppercase;
@@ -1403,10 +1327,14 @@ body.page .bandeau + .crumb{margin-top:0}
 .vnote{margin-top:22px;font-size:14px;color:var(--bone-dim);max-width:70ch}
 @media(max-width:860px){.duos{grid-template-columns:1fr}}
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.4vw,18px)}
-.gal-ph{position:relative;aspect-ratio:3/2;overflow:hidden;border:1px solid var(--line);background:var(--oak-deep)}
+.gal-ph{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);background:var(--oak-deep)}
 .gal-ph img{transition:transform 1.1s cubic-bezier(.2,.7,.25,1)}
 .gal-ph:hover img{transform:scale(1.04)}
 .gal-ph:first-child{grid-column:span 2;grid-row:span 2}
+/* À deux photos, deux colonnes égales : la mise en avant de la première
+   laisserait sinon une case vide sur trois. */
+.gal-2{grid-template-columns:1fr 1fr}
+.gal-2 .gal-ph:first-child{grid-column:auto;grid-row:auto}
 .gal-cr{margin-top:14px;font-family:var(--data);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--bone-dim)}
 @media(max-width:720px){
   .gal{grid-template-columns:1fr 1fr}
