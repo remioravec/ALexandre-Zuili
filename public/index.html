@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=2831f01b">
+<link rel="stylesheet" href="/assets/site.css?v=12089ce2">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://drs-experience.com/le-moniteur/#guillaume","name":"Guillaume Léger","jobTitle":"Moniteur diplômé de pilotage","url":"https://drs-experience.com/le-moniteur/","description":"Moniteur de pilotage et fondateur de GL Coaching Racing, il accompagne les pilotes sur huit circuits français et belges au volant d'une Porsche 911 GT3 992.2 Touring.","worksFor":{"@type":"Organization","name":"GL Coaching Racing"},"knowsAbout":["Pilotage sur circuit","Coaching automobile","Trajectoires","Freinage","Porsche 911 GT3"],"telephone":"+33638685961","email":"guillaume60leger@gmail.com"},{"@type":"WebPage","@id":"https://drs-experience.com/le-moniteur/","name":"Le moniteur — Guillaume Léger","about":{"@id":"https://drs-experience.com/le-moniteur/#guillaume"},"inLanguage":"fr-FR","isPartOf":{"@type":"WebSite","url":"https://drs-experience.com/"},"primaryImageOfPage":{"@type":"ImageObject","caption":"Guillaume Léger au volant de la Porsche 911 GT3 992.2"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://drs-experience.com/"},{"@type":"ListItem","position":2,"name":"Le moniteur","item":"https://drs-experience.com/le-moniteur/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Le coaching est-il obligatoire ?","acceptedAnswer":{"@type":"Answer","text":"Le moniteur est présent sur toutes les formules : il fait partie de la prestation et son tarif est déjà compris dans le prix affiché."}},{"@type":"Question","name":"Faut-il de l'expérience du circuit ?","acceptedAnswer":{"@type":"Answer","text":"Non. Guillaume Léger adapte le rythme au niveau de chacun, du conducteur qui découvre la piste au pilote confirmé. Un permis B en cours de validité suffit."}},{"@type":"Question","name":"Sur quels circuits intervient-il ?","acceptedAnswer":{"@type":"Answer","text":"Sur huit circuits français et belges : Le Bugatti au Mans, Magny-Cours, Dijon-Prenois, Paul Ricard au Castellet, Spa-Francorchamps, La Ferté-Gaucher, Clastres et Les Écuyers."}}]}]}</script>
 </head>
@@ -43,7 +43,7 @@
     <nav aria-label="Navigation principale">
       <button class="navlink" data-mega="m-circuits" aria-expanded="false" aria-controls="m-circuits">Circuits <svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
       <button class="navlink" data-mega="m-formules" aria-expanded="false" aria-controls="m-formules">Formules <svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
-      <a href="#voiture">La 992.2</a>
+      <a href="#voitures">Les voitures</a>
       <a href="/le-moniteur/">Le moniteur</a>
       <a href="#avis">Garanties</a>
       <a href="#compris">Compris</a>
@@ -301,24 +301,42 @@
   </div>
 </section>
 
-<!-- ═══ second véhicule ═══════════════════════════════════════════════════
-     Le mail de Guillaume du 08/12/2026 donne un prix d'entrée par circuit,
-     et rien d'autre. Ce bloc n'annonce donc que cela, et renvoie à la page
-     pour le reste. -->
-<section class="band alt2">
+<!-- ═══ les deux voitures ═════════════════════════════════════════════════
+     Deux cartes de même poids : la GT3 n'écrase pas la BMW, la BMW ne
+     dévalue pas la GT3. Les prix d'entrée sont ceux des deux sources qui
+     font autorité — la grille de src/lib/circuits.ts pour la GT3 (palier A,
+     50 km), le mail de Guillaume du 08/12/2026 pour la BMW. -->
+<section class="band alt2" id="voitures">
   <div class="shell">
-    <div class="hd rise"><h2>Une seconde voiture</h2>
-      <p>La GT3 n'est plus seule&nbsp;: une BMW ouvre le circuit à un ticket d'entrée plus accessible.</p></div>
-    <div class="rise alt2-grid">
-      <div class="alt2-tx">
+    <div class="hd rise"><h2>Deux voitures</h2>
+      <p>Le même circuit, le même moniteur à droite, deux tickets d'entrée. À vous de choisir celle qui vous ressemble.</p></div>
+  </div>
+  <div class="shell rise">
+    <div class="duos">
+      <article class="vcar">
+        <p class="vlbl">La voiture d'exception</p>
+        <h3>Porsche 911 GT3 992.2 Touring</h3>
+        <p class="vprix"><b>dès 820&nbsp;€</b> <span>la journée</span></p>
         <ul class="liste">
-          <li><b>Dès 690&nbsp;€</b> à Clastres et aux Écuyers.</li>
-          <li><b>Dès 1&nbsp;690&nbsp;€</b> à Dijon-Prenois, au Bugatti et à Magny-Cours&nbsp;GP.</li>
-          <li>Les formules et les distances vous sont envoyées par retour.</li>
+          <li><b>510 ch</b>, 2,8&nbsp;kg par cheval</li>
+          <li>De <b>50 à 300 km</b> au volant</li>
+          <li>Les <b>huit circuits</b>, de Clastres à Spa-Francorchamps</li>
         </ul>
-        <p class="pcta"><a class="btn btn-1" href="/experience-bmw/">Voir l'expérience BMW</a> <a class="btn btn-2" href="tel:+33638685961">06 38 68 59 61</a></p>
-      </div>
+        <p class="pcta"><a class="btn btn-1" href="/location-porsche-gt3/">Louer la GT3</a></p>
+      </article>
+      <article class="vcar">
+        <p class="vlbl">Le premier pas sur circuit</p>
+        <h3>L'expérience BMW</h3>
+        <p class="vprix"><b>dès 690&nbsp;€</b> <span>la journée</span></p>
+        <ul class="liste">
+          <li>Aux <b>couleurs de DRS Expérience</b></li>
+          <li>Formules et distances <b>envoyées par retour</b></li>
+          <li><b>Cinq circuits</b>, de Clastres à Magny-Cours&nbsp;GP</li>
+        </ul>
+        <p class="pcta"><a class="btn btn-1" href="/experience-bmw/">Voir l'expérience BMW</a></p>
+      </article>
     </div>
+    <p class="vnote">Dans les deux cas&nbsp;: le moniteur sur tous les tours, aucun paiement en ligne, et la disponibilité confirmée sous 24&nbsp;heures.</p>
   </div>
 </section>
 
