@@ -874,11 +874,10 @@
        HTML : une case cochée ou décochée dans Notion se répercute ici au
        prochain chargement. Si l'API ne répond pas, la phrase sans chiffre
        écrite dans le HTML reste affichée — elle est vraie dans tous les cas. */
-    /* Échéance de l'offre, écrite une seule fois. Passée cette date, le
-       badge et la clause restent masqués et le bandeau redevient celui
-       des seules dates : aucune remise périmée ne reste affichée, sans
-       intervention. « avant le 25 décembre » est pris au mot — l'annonce
-       cesse à l'entrée dans le 25, heure de Paris. */
+    /* Échéance du décor de fin d'année, écrite une seule fois. La remise
+       de 10 % a été retirée le 19/12/2026 à la demande de Rémi : il ne
+       reste que le père Noël, qui s'efface seul à l'entrée dans le
+       25 décembre, heure de Paris. */
     const FIN_OFFRE=Date.parse('2026-12-25T00:00:00+01:00');
     if(Date.now()<FIN_OFFRE){
       b.classList.add('offre');
