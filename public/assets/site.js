@@ -36,14 +36,15 @@
      On affiche donc « dès X € » et on dit que le détail part par retour —
      plutôt qu'une grille inventée. Les trois circuits absents du mail
      (La Ferté-Gaucher, Paul Ricard, Spa) ne sont pas annoncés en BMW.
-     Miroir de DEPUIS_BMW dans src/lib/circuits.ts, qui fait autorité. */
+     Miroir de DEPUIS_BMW dans src/lib/circuits.ts, qui fait autorité.
+     Modèle tranché le 19/12/2026 sur l'écusson M3 du coffre. */
   window.BMW = (function(){
     const DEPUIS = {
       'Clastres':690, 'Les Écuyers':690,
       'Dijon-Prenois':1690, 'Le Bugatti — Le Mans':1690, 'Magny-Cours':1690
     };
     return {
-      nom:'BMW',
+      nom:'BMW M3',
       depuis: function(c){ return DEPUIS[c] || null; },
       couvre: function(c){ return DEPUIS[c] !== undefined; }
     };
@@ -129,7 +130,7 @@
   function simOptions(){
     const c=simC.querySelector('input:checked').value;
     if(vehicule()==='bmw'){
-      simF.innerHTML='<p class="sim-dem">Les formules et les distances de la BMW '+
+      simF.innerHTML='<p class="sim-dem">Les formules et les distances de la M3 '+
         'se d\u00e9finissent avec nous\u00a0: nous vous envoyons le d\u00e9tail par retour.</p>';
       return;
     }
@@ -148,7 +149,7 @@
     const cta=document.getElementById('simCta');
     if(vehicule()==='bmw'){
       const d=BMW.depuis(c);
-      document.getElementById('oV').textContent='BMW';
+      document.getElementById('oV').textContent='BMW M3';
       document.getElementById('oC').textContent=c;
       document.getElementById('oF').textContent='\u00c0 d\u00e9finir avec nous';
       document.getElementById('oT').textContent='\u2014';
@@ -156,10 +157,10 @@
       document.getElementById('oP').textContent=d?('d\u00e8s '+GT3.eur(d)):'Nous consulter';
       /* Le tunnel valide la distance contre la grille GT3 : une demande BMW
          n'a donc rien à y faire tant que sa grille manque. Le bouton appelle. */
-      cta.textContent='Appeler pour l\u2019exp\u00e9rience BMW';
+      cta.textContent='Appeler pour l\u2019exp\u00e9rience BMW M3';
       cta.setAttribute('href','tel:+33638685961');
       document.getElementById('simNote').textContent=
-        'Aucun paiement en ligne. Les formules BMW se d\u00e9finissent par t\u00e9l\u00e9phone.';
+        'Aucun paiement en ligne. Les formules de la M3 se d\u00e9finissent par t\u00e9l\u00e9phone.';
       return;
     }
     cta.setAttribute('href','#reserver');

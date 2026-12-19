@@ -51,11 +51,11 @@ const COMPRIS = `<ul class="liste">
  * vérifier le crédit et les droits Spyk Photo, puis `npm run pages`.
  */
 const PHOTOS_BMW = [
-  ['bmw-clastres-1.webp', "La BMW noire en piste à Clastres"],
-  ['bmw-clastres-2.webp', "La BMW noire à Clastres, vue de trois quarts avant"],
-  ['bmw-clastres-3.webp', "La BMW noire en virage sur le circuit de Clastres"],
-  ['bmw-clastres-4.webp', "La BMW noire à l'arrêt dans la voie des stands de Clastres"],
-  ['bmw-clastres-5.webp', "La BMW noire sur la ligne droite du circuit de Clastres"],
+  ['bmw-clastres-1.webp', "La BMW M3 noire en piste à Clastres"],
+  ['bmw-clastres-2.webp', "La BMW M3 noire à Clastres, vue de trois quarts avant"],
+  ['bmw-clastres-3.webp', "La BMW M3 noire en virage sur le circuit de Clastres"],
+  ['bmw-clastres-4.webp', "La BMW M3 noire à l'arrêt dans la voie des stands de Clastres"],
+  ['bmw-clastres-5.webp', "La BMW M3 noire sur la ligne droite du circuit de Clastres"],
 ];
 
 /** Présentes seulement : rien n'est écrit pour un fichier absent. */
@@ -104,24 +104,24 @@ export const pages = [
   /* ───────────────────── second véhicule : l'expérience BMW ───────────── */
   {
     url: '/experience-bmw/',
-    title: 'Expérience BMW sur circuit — dès 690 € | DRS Experience',
+    title: 'Expérience BMW M3 sur circuit — dès 690 € | DRS Experience',
     description:
-      "Rouler sur circuit au volant d'une BMW, avec DRS Experience : dès 690 € à Clastres et aux Écuyers, dès 1 690 € à Dijon-Prenois, au Bugatti et à Magny-Cours.",
-    fil: [{ nom: 'Expérience BMW' }],
+      "Rouler sur circuit au volant d'une BMW M3, avec DRS Experience : dès 690 € à Clastres et aux Écuyers, dès 1 690 € à Dijon-Prenois, au Bugatti et à Magny-Cours.",
+    fil: [{ nom: 'Expérience BMW M3' }],
     service: {
-      nom: 'Expérience BMW sur circuit',
-      description: "Journée de conduite sur circuit au volant d'une BMW, en complément de la 911 GT3 992.2.",
+      nom: 'Expérience BMW M3 sur circuit',
+      description: "Journée de conduite sur circuit au volant d'une BMW M3, en complément de la 911 GT3 992.2.",
     },
     corps: `
 <section class="band">
   <div class="shell">
     <p class="label rise">Second véhicule</p>
-    <h1 class="rise">L'expérience BMW sur circuit</h1>
+    <h1 class="rise">L'expérience BMW M3 sur circuit</h1>
     <div class="brief rise">
-      <p>À côté de la <a href="/location-porsche-gt3/">911 GT3 992.2 Touring</a>, DRS Experience ouvre une seconde voiture&nbsp;: une <b>BMW</b>. Mêmes circuits, même encadrement, un ticket d'entrée plus accessible&nbsp;— <b>dès 690&nbsp;€</b> la journée.</p>
+      <p>À côté de la <a href="/location-porsche-gt3/">911 GT3 992.2 Touring</a>, DRS Experience ouvre une seconde voiture&nbsp;: une <b>BMW M3</b>, aux couleurs de la marque. Mêmes circuits, même encadrement, un ticket d'entrée plus accessible&nbsp;— <b>dès 690&nbsp;€</b> la journée.</p>
       <div class="keys">
         <span class="key"><b>Dès 690 €</b> à Clastres et aux Écuyers</span>
-        <span class="key"><b>5 circuits</b> ouverts à la BMW</span>
+        <span class="key"><b>5 circuits</b> ouverts à la M3</span>
         <span class="key">Le <b>même moniteur</b> qu'en GT3</span>
       </div>
       ${CTA3}
@@ -130,7 +130,7 @@ export const pages = [
       <p>Sur cette page</p>
       <ol>
         <li><a href="#tarifs">Les tarifs, circuit par circuit</a></li>
-        <li><a href="#comparer">BMW ou GT3&nbsp;: l'écart en un coup d'œil</a></li>
+        <li><a href="#comparer">M3 ou GT3&nbsp;: l'écart en un coup d'œil</a></li>
         <li><a href="#cadre">Ce qui ne change pas d'une voiture à l'autre</a></li>
       </ol>
     </nav>${heroBmw()}
@@ -143,7 +143,7 @@ export const pages = [
       <p>Prix d'entrée TTC, relevés auprès de Guillaume Léger le 8&nbsp;décembre 2026.</p></div>
     <div class="rise tarifs">
       <table>
-        <caption>Expérience BMW&nbsp;: prix d'entrée par circuit.</caption>
+        <caption>Expérience BMW M3&nbsp;: prix d'entrée par circuit.</caption>
         <thead><tr><th scope="col">Circuit</th><th scope="col">À partir de</th></tr></thead>
         <tbody>
           <tr><th scope="row">Clastres</th><td>690 €</td></tr>
@@ -156,7 +156,7 @@ export const pages = [
     </div>
     <div class="rise texte">
       <p><b>Les formules, les distances et le détail de ce qui est compris vous sont envoyés par retour.</b> Nous préférons vous donner le programme exact de la journée plutôt qu'une grille approximative&nbsp;: un appel suffit.</p>
-      <p>Les trois autres circuits de DRS Experience — <b>La Ferté-Gaucher</b>, <b>Paul Ricard</b> et <b>Spa-Francorchamps</b> — ne figurent pas encore à la carte BMW. Ils restent ouverts <a href="/location-porsche-gt3/">au volant de la GT3</a>.</p>
+      <p>Les trois autres circuits de DRS Experience — <b>La Ferté-Gaucher</b>, <b>Paul Ricard</b> et <b>Spa-Francorchamps</b> — ne figurent pas encore à la carte M3. Ils restent ouverts <a href="/location-porsche-gt3/">au volant de la GT3</a>.</p>
     </div>
     ${CTA('Demander une date')}
   </div>
@@ -164,12 +164,12 @@ export const pages = [
 
 <section class="band" id="comparer">
   <div class="shell">
-    <div class="hd rise"><h2>BMW ou GT3&nbsp;: l'écart en un coup d'œil</h2>
+    <div class="hd rise"><h2>M3 ou GT3&nbsp;: l'écart en un coup d'œil</h2>
       <p>Le même circuit, la même journée, deux tickets d'entrée.</p></div>
     <div class="rise tarifs">
       <table>
         <caption>Prix d'entrée TTC des deux voitures, par palier de circuit.</caption>
-        <thead><tr><th scope="col">Circuits</th><th scope="col">BMW</th><th scope="col">911 GT3 992.2</th></tr></thead>
+        <thead><tr><th scope="col">Circuits</th><th scope="col">BMW M3</th><th scope="col">911 GT3 992.2</th></tr></thead>
         <tbody>
           <tr><th scope="row">Clastres, Les Écuyers</th><td>dès 690 €</td><td>dès 820 €</td></tr>
           <tr><th scope="row">Dijon-Prenois, Le Bugatti, Magny-Cours GP</th><td>dès 1 690 €</td><td>dès 2 430 €</td></tr>
@@ -179,7 +179,7 @@ export const pages = [
       </table>
     </div>
     <div class="rise texte">
-      <p>La BMW s'adresse à qui veut <b>découvrir le circuit</b> sans viser d'emblée une GT3, ou <b>revenir rouler</b> plus souvent dans l'année. La 992.2 Touring reste la voiture de la journée d'exception&nbsp;: tout est détaillé sur la page <a href="/location-porsche-gt3/">location de Porsche GT3 sur circuit</a>.</p>
+      <p>La M3 s'adresse à qui veut <b>découvrir le circuit</b> sans viser d'emblée une GT3, ou <b>revenir rouler</b> plus souvent dans l'année. La 992.2 Touring reste la voiture de la journée d'exception&nbsp;: tout est détaillé sur la page <a href="/location-porsche-gt3/">location de Porsche GT3 sur circuit</a>.</p>
     </div>
   </div>
 </section>
@@ -201,16 +201,16 @@ export const pages = [
 ${galerieBmw()}`,
     faq: [
       [
-        "Quel est le tarif de l'expérience BMW&nbsp;?",
+        "Quel est le tarif de l'expérience BMW M3&nbsp;?",
         "Le prix d'entrée est de <b>690 € TTC</b> à Clastres et aux Écuyers, et de <b>1 690 € TTC</b> à Dijon-Prenois, au Bugatti du Mans et à Magny-Cours Grand Prix. Le détail des formules et des distances vous est envoyé par retour.",
       ],
       [
-        'Sur quels circuits la BMW est-elle disponible&nbsp;?',
+        'Sur quels circuits la BMW M3 est-elle disponible&nbsp;?',
         'Sur cinq circuits : Clastres, Les Écuyers, Dijon-Prenois, Le Bugatti au Mans et Magny-Cours Grand Prix. La Ferté-Gaucher, Paul Ricard et Spa-Francorchamps restent proposés au volant de la <a href="/location-porsche-gt3/">Porsche 911 GT3</a>.',
       ],
       [
         'Quelle est la différence de prix avec la Porsche GT3&nbsp;?',
-        "À Clastres et aux Écuyers, la journée commence à 690 € en BMW contre 820 € en 911 GT3 992.2. À Dijon-Prenois, au Bugatti et à Magny-Cours, elle commence à 1 690 € en BMW contre 2 430 € en GT3.",
+        "À Clastres et aux Écuyers, la journée commence à 690 € en BMW M3 contre 820 € en 911 GT3 992.2. À Dijon-Prenois, au Bugatti et à Magny-Cours, elle commence à 1 690 € en BMW M3 contre 2 430 € en GT3.",
       ],
     ],
   },
