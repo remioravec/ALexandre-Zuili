@@ -18,7 +18,7 @@ manque et auprès de qui.
 
 | | |
 |---|---|
-| Dernière mise à jour | 19/12/2026 |
+| Dernière mise à jour | 19/12/2026 (droits photo) |
 | Production | `claude/vercel-setup-branding-hu3aks` → Vercel (projet `apex-drive`) |
 | Novembre | **6 / 6 terminées** |
 | Décembre | **6 / 12 terminées**, 6 en attente d'un tiers |
@@ -49,13 +49,30 @@ manque et auprès de qui.
 | D5 | Hébergement, domaine, DNS, transfert Vercel | **terminé** 19/12 | [HEBERGEMENT.md](./HEBERGEMENT.md) |
 | D6 | Reporting 2025 vs 2026 | **terminé** 19/12 | Sans objet en l'état : rien n'est mesuré (voir D11). Baseline de lancement produite à la place. |
 | D7 | Les dix champs d'identité de la page légale | **en attente — Alexandre** | Dénomination, forme juridique, capital, siège, RCS/SIREN, TVA, directeur de la publication, e-mail de contact, durée de conservation, médiateur. Dès qu'ils arrivent : les écrire dans `content/pages.mjs`, retirer `noindex: true`, ajouter l'URL au sitemap. |
-| D8 | Les cinq photos Spyk Photo dans la galerie BMW | **en attente — fichiers** | Déposer `bmw-clastres-1.webp` … `-5.webp` dans `public/assets/`, puis `npm run pages`. Le code de la galerie est écrit et ne s'affiche que si les fichiers sont là. Vérifier le crédit et les droits Spyk Photo avant publication. |
-| D9 | La désignation exacte du véhicule BMW | **en attente — Rémi** | Le site écrit « BMW » et rien de plus. Les photos sont annoncées « BMW F30 noire », non vérifiable depuis cette session. Un seul endroit à changer : `MODELE_BMW` dans `src/lib/circuits.ts`. |
+| D8 | Les cinq photos Spyk Photo dans la galerie BMW | **bloqué — droits** | Les fichiers sont arrivés le 19/12 (archive Spyk Photo, Clastres 05/12/2026). **Ils ne peuvent pas être publiés en l'état.** La page de restrictions du photographe, jointe à l'archive et relue sur son site, range « Illustrations de site internet, médias sociaux ou autres supports numériques **à titre professionnel** » parmi les usages commerciaux **non autorisés**, et conclut : « Pour toute exploitation commerciale, vous devez acquérir un certificat de cession de droits auprès du photographe. » Il faut donc ce certificat (périmètre, durée, territoire) avant toute mise en ligne — ou d'autres photos. Le code, lui, est prêt : `heroBmw()` et `galerieBmw()`. |
+| D9 | La désignation exacte du véhicule BMW | **en attente — Guillaume** | Les photos du 19/12 ne tranchent pas. Le photographe nomme son dossier « BMW 3-4 **F30** Noir », mais la voiture est une berline quatre portes à pare-chocs et ailes de type M, avec un écusson d'aile : elle pourrait aussi être une **M3 (F80)**. Preuve contradictoire, donc le site écrit toujours « BMW » et rien de plus. Un seul endroit à changer : `MODELE_BMW` dans `src/lib/circuits.ts`. |
 | D10 | Brancher la BMW sur le tunnel de réservation | **en attente — Guillaume** | Il manque la **grille distance / prix** de la BMW. Le moteur valide `km` contre la grille du palier et refuse tout autre chiffre : sans cette grille, une demande BMW partirait au tarif de la GT3. En attendant, le bouton appelle. |
 | D11 | Installer GA4 et vérifier Search Console | **en attente — comptes** | `GA4_ID` est **vide en production** : aucun tag n'est chargé, aucune audience n'est mesurée depuis l'ouverture du site. Aucune balise `google-site-verification`, aucun TXT de vérification dans les DNS. Il faut un identifiant de flux GA4 et un accès Search Console. |
 | D12 | Vidéo Ferrari 296 : garder ou remplacer | **en attente — arbitrage Rémi** | La deuxième des trois vidéos Instagram montre une Ferrari 296, pas la Porsche. Elle met en valeur le moniteur, pas la voiture louée. |
 
 ---
+
+## Ce que les photos du 19/12 ont établi
+
+L'archive Spyk Photo ne peut pas être publiée (voir D8), mais elle documente
+des faits utiles, tous lisibles sur les clichés ou dans le nom du dossier :
+
+- la BMW roule **à Clastres**, le **5 décembre 2026**, sur un roulage
+  **JourneeCircuit.fr** ;
+- elle porte **déjà la livrée « DRS-Expérience · Perfectionnement au Pilotage »**
+  sur les portières, et **« GL Coaching Racing »** en bandeau de pare-brise.
+  Ce n'est pas une voiture de location anonyme : c'est la voiture de la marque ;
+- c'est une **berline noire quatre portes**, aileron arrière, lame avant, jantes
+  foncées, filets bleus.
+
+Deux conséquences : la désignation exacte reste ouverte (D9), et le jour où des
+photos publiables existeront, la page a déjà son emplacement d'image d'en-tête
+et sa galerie.
 
 ## Ce qui n'est pas dans la roadmap mais devrait l'être
 
