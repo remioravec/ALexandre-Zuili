@@ -72,11 +72,20 @@ export const DEPUIS_BMW: Partial<Record<SlugCircuit, number>> = {
   'magny-cours': 1690,
 };
 
-/** Désignation publique du véhicule. Les photos sont annoncées « BMW F30
- *  noire » ; la désignation exacte n'a pas pu être vérifiée (ni le mail ni
- *  les fichiers n'étaient accessibles à la session du 18/12/2026), donc le
- *  site écrit « BMW » et rien de plus. Préciser ici une fois confirmé. */
-export const MODELE_BMW = 'BMW';
+/**
+ * Désignation publique du véhicule.
+ *
+ * Tranché le 19/12/2026 SUR LA VOITURE ELLE-MÊME, pas sur un nom de fichier :
+ * les photos du roulage de Clastres du 05/12/2026 montrent, au coffre,
+ * l'écusson M3 à droite du sigle BMW, et quatre sorties d'échappement.
+ * C'est une M3.
+ *
+ * Le dossier du photographe disait « BMW 3-4 F30 Noir » ; un écusson sur la
+ * voiture l'emporte sur un nom de dossier. La génération de cette M3 berline
+ * est la F80, mais le site s'en tient à « BMW M3 », qui est lu sur la
+ * carrosserie — le code châssis, lui, reste une déduction.
+ */
+export const MODELE_BMW = 'BMW M3';
 
 export const NOM_FORMULE: Record<number, string> = {
   50: 'Initiation',
