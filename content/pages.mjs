@@ -58,8 +58,29 @@ const PHOTOS_BMW = [
   ['bmw-clastres-5.webp', "La BMW noire sur la ligne droite du circuit de Clastres"],
 ];
 
+/** Présentes seulement : rien n'est écrit pour un fichier absent. */
+function photosBmw() {
+  return PHOTOS_BMW.filter(([f]) => existsSync(new URL('../public/assets/' + f, import.meta.url)));
+}
+
+/**
+ * Image d'en-tête, au gabarit des autres pages réelles (`.duo flat rise`).
+ * La première photo Spyk en tient lieu. Tant qu'elle manque, la page sort
+ * SANS image : aucune photo du site ne montre la BMW — toutes montrent la
+ * 911, légende du circuit incrustée — et en mettre une ici tromperait.
+ */
+function heroBmw() {
+  const [premiere] = photosBmw();
+  if (!premiere) return '';
+  const [f, alt] = premiere;
+  return `
+    <div class="duo flat rise" style="aspect-ratio:3/2;max-width:760px">
+      <img src="/assets/${f}" alt="${alt}" width="1200" height="800" loading="lazy">
+    </div>`;
+}
+
 function galerieBmw() {
-  const presentes = PHOTOS_BMW.filter(([f]) => existsSync(new URL('../public/assets/' + f, import.meta.url)));
+  const presentes = photosBmw().slice(1);
   if (presentes.length === 0) return '';
   const cartes = presentes
     .map(
@@ -69,7 +90,8 @@ function galerieBmw() {
   return `
 <section class="band">
   <div class="shell">
-    <div class="hd rise"><h2>La voiture, à Clastres</h2></div>
+    <div class="hd rise"><h2>La voiture, à Clastres</h2>
+      <p>Photographies prises lors d'un roulage sur le circuit.</p></div>
     <div class="gal rise">
 ${cartes}
     </div>
@@ -96,12 +118,26 @@ export const pages = [
     <p class="label rise">Second véhicule</p>
     <h1 class="rise">L'expérience BMW sur circuit</h1>
     <div class="brief rise">
-      <p>À côté de la <a href="/location-porsche-gt3/">911 GT3 992.2 Touring</a>, DRS Experience ouvre une seconde voiture&nbsp;: une <b>BMW</b>. Même circuits, même encadrement, un ticket d'entrée plus accessible&nbsp;— <b>dès 690&nbsp;€</b>.</p>
+      <p>À côté de la <a href="/location-porsche-gt3/">911 GT3 992.2 Touring</a>, DRS Experience ouvre une seconde voiture&nbsp;: une <b>BMW</b>. Mêmes circuits, même encadrement, un ticket d'entrée plus accessible&nbsp;— <b>dès 690&nbsp;€</b> la journée.</p>
+      <div class="keys">
+        <span class="key"><b>Dès 690 €</b> à Clastres et aux Écuyers</span>
+        <span class="key"><b>5 circuits</b> ouverts à la BMW</span>
+        <span class="key">Le <b>même moniteur</b> qu'en GT3</span>
+      </div>
+      ${CTA3}
     </div>
+    <nav class="toc rise" aria-label="Sommaire">
+      <p>Sur cette page</p>
+      <ol>
+        <li><a href="#tarifs">Les tarifs, circuit par circuit</a></li>
+        <li><a href="#comparer">BMW ou GT3&nbsp;: l'écart en un coup d'œil</a></li>
+        <li><a href="#cadre">Ce qui ne change pas d'une voiture à l'autre</a></li>
+      </ol>
+    </nav>${heroBmw()}
   </div>
 </section>
 
-<section class="band">
+<section class="band" id="tarifs">
   <div class="shell">
     <div class="hd rise"><h2>Les tarifs, circuit par circuit</h2>
       <p>Prix d'entrée TTC, relevés auprès de Guillaume Léger le 8&nbsp;décembre 2026.</p></div>
@@ -122,21 +158,44 @@ export const pages = [
       <p><b>Les formules, les distances et le détail de ce qui est compris vous sont envoyés par retour.</b> Nous préférons vous donner le programme exact de la journée plutôt qu'une grille approximative&nbsp;: un appel suffit.</p>
       <p>Les trois autres circuits de DRS Experience — <b>La Ferté-Gaucher</b>, <b>Paul Ricard</b> et <b>Spa-Francorchamps</b> — ne figurent pas encore à la carte BMW. Ils restent ouverts <a href="/location-porsche-gt3/">au volant de la GT3</a>.</p>
     </div>
+    ${CTA('Demander une date')}
   </div>
 </section>
 
-<section class="band">
+<section class="band" id="comparer">
   <div class="shell">
-    <div class="hd rise"><h2>Deux voitures, un même cadre</h2></div>
+    <div class="hd rise"><h2>BMW ou GT3&nbsp;: l'écart en un coup d'œil</h2>
+      <p>Le même circuit, la même journée, deux tickets d'entrée.</p></div>
+    <div class="rise tarifs">
+      <table>
+        <caption>Prix d'entrée TTC des deux voitures, par palier de circuit.</caption>
+        <thead><tr><th scope="col">Circuits</th><th scope="col">BMW</th><th scope="col">911 GT3 992.2</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Clastres, Les Écuyers</th><td>dès 690 €</td><td>dès 820 €</td></tr>
+          <tr><th scope="row">Dijon-Prenois, Le Bugatti, Magny-Cours GP</th><td>dès 1 690 €</td><td>dès 2 430 €</td></tr>
+          <tr><th scope="row">La Ferté-Gaucher</th><td>nous consulter</td><td>dès 2 430 €</td></tr>
+          <tr><th scope="row">Paul Ricard, Spa-Francorchamps</th><td>nous consulter</td><td>dès 3 490 €</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="rise texte">
+      <p>La BMW s'adresse à qui veut <b>découvrir le circuit</b> sans viser d'emblée une GT3, ou <b>revenir rouler</b> plus souvent dans l'année. La 992.2 Touring reste la voiture de la journée d'exception&nbsp;: tout est détaillé sur la page <a href="/location-porsche-gt3/">location de Porsche GT3 sur circuit</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="cadre">
+  <div class="shell">
+    <div class="hd rise"><h2>Ce qui ne change pas d'une voiture à l'autre</h2></div>
     <div class="rise texte">
       <ul class="liste">
         <li><b>Les mêmes circuits homologués</b>, de Clastres à Magny-Cours.</li>
         <li><b>Le même interlocuteur</b>&nbsp;: <a href="/le-moniteur/">Guillaume Léger</a>, moniteur diplômé, fondateur de GL Coaching Racing.</li>
         <li><b>Aucun paiement en ligne</b>&nbsp;: vous posez une option, nous confirmons la disponibilité avant tout engagement.</li>
+        <li><b>Un permis B en cours de validité</b> suffit, comme en GT3.</li>
       </ul>
-      <p>La BMW s'adresse à qui veut <b>découvrir le circuit</b> sans viser d'emblée une GT3, ou <b>revenir rouler</b> plus souvent dans l'année. Pour la 992.2, tout est sur la page <a href="/location-porsche-gt3/">location de Porsche GT3 sur circuit</a>.</p>
     </div>
-    <p class="pcta"><a class="btn btn-1" href="tel:+33638685961">06 38 68 59 61</a> <a class="btn btn-2" href="/#simulateur">Comparer les deux voitures</a></p>
+    ${CTA3}
   </div>
 </section>
 ${galerieBmw()}`,
