@@ -1,31 +1,36 @@
+import { readFileSync } from 'node:fs';
+
+// Écrit par `npm run pages` : la liste des pages réelles.
+const { urls } = JSON.parse(readFileSync(new URL('./content/genere.json', import.meta.url), 'utf8'));
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Aucun rendu : le site est un fichier statique dans public/, les seules
-  // routes applicatives sont les route handlers sous src/app/api/.
+  // Aucun rendu : les pages sont des fichiers statiques dans public/, les
+  // seules routes applicatives sont les route handlers sous src/app/.
 
-  // Tous les liens internes du site portent un slash final
-  // (/formules/vip/, /circuits/magny-cours/…) et doivent être servis tels
-  // quels, sans redirection 308 intermédiaire.
-  //
-  // `trailingSlash: true` réglerait ce cas mais ajouterait le même 308 sur
-  // /api/dates et /api/reservation — une redirection sur un POST est un
-  // piège. On désactive donc la redirection automatique et on laisse la
-  // réécriture ci-dessous traiter les deux formes.
+  // Les liens internes portent un slash final et sont servis tels quels.
+  // `trailingSlash: true` ajouterait un 308 sur /api/reservation : une
+  // redirection sur un POST est un piège.
   skipTrailingSlashRedirect: true,
 
+  async redirects() {
+    const vers = (source, destination) => ({ source, destination, permanent: true });
+    return [
+      // Le Bugatti interdit la publicité de stages (consigne du 08/12/2026).
+      vers('/stage-de-pilotage/le-mans', '/circuits/#le-mans-bugatti'),
+      vers('/circuits/le-mans-bugatti', '/circuits/#le-mans-bugatti'),
+      // Adresses liées par les versions précédentes du site.
+      vers('/formules/:reste*', '/tarifs/'),
+      vers('/reservation', '/#reserver'),
+      vers('/location-voiture-circuit', '/'),
+    ];
+  },
+
   async rewrites() {
-    // Tableau simple = « afterFiles » : le système de fichiers (public/assets,
-    // public/index.html) et les routes /api/* sont résolus AVANT ces règles.
+    // Tout le reste tombe sur src/app/[...chemin]/route.ts, qui répond 404.
     return [
       { source: '/', destination: '/index.html' },
-      // Les routes pas encore construites (/formules/…, /circuits/…,
-      // /reservation/) retombent sur la page, dont le routeur client affiche
-      // la vue d'accueil au lieu d'une 404.
-      //
-      // `(?!api/)` est indispensable : sans lui, un appel à une route d'API
-      // mal orthographiée reçoit la page en HTML avec un 200, et le client
-      // tente de la parser en JSON. Avec, il reçoit un vrai 404.
-      { source: '/:path((?!api/).*)', destination: '/index.html' },
+      ...urls.map((u) => ({ source: u.replace(/\/$/, ''), destination: `${u}index.html` })),
     ];
   },
 };

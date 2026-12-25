@@ -3,52 +3,35 @@
    pages qui n'ont pas l'élément visé. */
 
 /* ── bloc 1 ───────────────────────────────────────────────────────── */
+/* DONNÉES : injectées par `npm run pages` depuis content/catalogue.json.
+   Ne pas corriger un prix ici, il serait écrasé au prochain passage. */
+/*<donnees>*/window.DRS={"voitures":{"gt3":{"nom":"Porsche 911 GT3 992.2 Touring","court":"Porsche 911 GT3","paliers":{"A":[{"km":50,"format":"Demi-journée","nom":"Initiation","prix":860},{"km":70,"format":"Demi-journée","nom":"Découverte","prix":1190},{"km":120,"nom":"Performance","prix":1900},{"km":150,"nom":"Grand format","prix":2430},{"km":200,"nom":"VIP GT3 Touring","prix":3190}],"B":[{"km":90,"format":"Demi-journée","nom":"Découverte","prix":2430},{"km":140,"nom":"Performance","prix":3690},{"km":200,"format":"Duo","nom":"VIP GT3 Touring","prix":4890},{"km":300,"format":"Duo","nom":"Exclusive","prix":6500}],"C":[{"km":90,"nom":"Découverte","prix":3490},{"km":140,"nom":"Performance","prix":4990},{"km":200,"nom":"VIP GT3 Touring","prix":6790},{"km":300,"nom":"Exclusive","prix":8990}]}},"bmw":{"nom":"BMW M3 F80","court":"BMW M3","paliers":{"A":[{"km":30,"prix":370},{"km":50,"prix":690},{"km":70,"prix":860},{"km":120,"prix":1390},{"km":150,"prix":1690},{"km":200,"prix":2390}],"B":[{"km":90,"format":"Demi-journée","prix":1990},{"km":140,"prix":3100},{"km":200,"prix":3960},{"km":300,"prix":4990}]}}},"circuits":{"clastres":{"nom":"Clastres","court":"Clastres","palier":"A","longueur":2.4},"les-ecuyers":{"nom":"Les Écuyers","court":"Les Écuyers","palier":"A","longueur":3.5},"la-ferte-gaucher":{"nom":"La Ferté-Gaucher","court":"La Ferté-Gaucher","palier":"A","longueur":3.6},"dijon-prenois":{"nom":"Dijon-Prenois","court":"Dijon-Prenois","palier":"B","longueur":3.801},"le-mans-bugatti":{"nom":"Le Bugatti — Le Mans","court":"Le Mans Bugatti","palier":"B","longueur":4.185},"magny-cours":{"nom":"Magny-Cours","court":"Magny-Cours GP","palier":"B","longueur":4.411},"le-castellet":{"nom":"Paul Ricard — Le Castellet","court":"Paul Ricard","palier":"C","longueur":5.842},"spa-francorchamps":{"nom":"Spa-Francorchamps","court":"Spa-Francorchamps","palier":"C","longueur":7.004}},"compris_par":{"A":["Inscription piste","Assurance","Transport de la voiture","Carburant","Coaching embarqué","Consommables"],"B":["Inscription piste","Assurance","Transport de la voiture","Carburant","Coaching embarqué","Consommables"],"C":["Inscription piste","Transport de la voiture","Carburant","Coaching embarqué"]}};/*</donnees>*/
 (function(){
-  /* ═══ grille tarifaire réelle — affiches GL Coaching Racing ═══ */
-  window.GT3 = (function(){
-    const GRILLE = {
-      A: [[50,820],[70,1140],[120,1900],[150,2300],[200,3100]],
-      B: [[90,2430],[140,3690],[200,4800],[300,6500]],
-      C: [[90,3490],[140,4990],[200,6790],[300,8990]]
-    };
-    const PALIER = {
-      'Le Bugatti — Le Mans':'B','Magny-Cours':'B','Dijon-Prenois':'B','La Ferté-Gaucher':'B',
-      'Paul Ricard — Le Castellet':'C','Spa-Francorchamps':'C',
-      'Clastres':'A','Les Écuyers':'A'
-    };
-    const NOM = {50:'Initiation',70:'Découverte',120:'Performance',150:'Grand format',200:'VIP GT3 Touring',
-                 90:'Découverte',140:'Performance',300:'Exclusive'};
-    const eur = n => n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ') + ' €';
-    function palier(circuit){ return PALIER[circuit] || 'B'; }
-    function offres(circuit){
-      return GRILLE[palier(circuit)].map(([km,prix]) => ({km, prix, nom:NOM[km]||km+' km'}));
-    }
-    function compris(circuit){
-      const base = 'Coaching · carburant · inscription circuit';
-      return palier(circuit)==='C' ? base + ' · transport du véhicule' : base;
-    }
-    return {offres, compris, eur, palier};
-  })();
+  const D=window.DRS;
+  D.eur=n=>n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ')+' €';
+  D.slug=nom=>Object.keys(D.circuits).find(k=>D.circuits[k].nom===nom)||null;
+  /* Vide quand la voiture n'est pas proposée sur ce circuit (M3 à Spa). */
+  D.offres=(voiture,slug)=>(D.circuits[slug]&&D.voitures[voiture].paliers[D.circuits[slug].palier])||[];
+  D.compris=slug=>D.compris_par[D.circuits[slug].palier].join(' · ');
+  /* « ≈ 21 tours » : calculé sur la longueur du circuit choisi. */
+  D.tours=(km,slug)=>Math.round(km/D.circuits[slug].longueur);
+  D.detail=(o,slug)=>'≈ '+D.tours(o.km,slug)+' tours'+(o.format?' · '+o.format.toLowerCase():'');
 
-  /* ═══ second véhicule : l'expérience BMW ═══════════════════════════════
-     Le mail de Guillaume du 08/12/2026 donne un PRIX D'ENTRÉE par circuit,
-     et rien d'autre : ni distances, ni formules, ni ce qui est compris.
-     On affiche donc « dès X € » et on dit que le détail part par retour —
-     plutôt qu'une grille inventée. Les trois circuits absents du mail
-     (La Ferté-Gaucher, Paul Ricard, Spa) ne sont pas annoncés en BMW.
-     Miroir de DEPUIS_BMW dans src/lib/circuits.ts, qui fait autorité.
-     Modèle tranché le 19/12/2026 sur l'écusson M3 du coffre. */
-  window.BMW = (function(){
-    const DEPUIS = {
-      'Clastres':690, 'Les Écuyers':690,
-      'Dijon-Prenois':1690, 'Le Bugatti — Le Mans':1690, 'Magny-Cours':1690
-    };
-    return {
-      nom:'BMW M3',
-      depuis: function(c){ return DEPUIS[c] || null; },
-      couvre: function(c){ return DEPUIS[c] !== undefined; }
-    };
-  })();
+  /* Une seule requête /api/dates pour toute la page : tunnel, réservation
+     rapide, cartes des circuits et pages circuit lisent la même réponse. */
+  let enCours=null;
+  D.dates=function(relire){
+    if(relire)enCours=null;
+    if(!enCours)enCours=fetch('/api/dates',{headers:{accept:'application/json'}})
+      .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+      .then(d=>{
+        const par={};
+        (d.dates||[]).forEach(x=>{(par[x.circuit]=par[x.circuit]||[]).push(x);});
+        return par;
+      });
+    return enCours;
+  };
+  D.jour=(iso,opts)=>new Date(iso+'T12:00:00').toLocaleDateString('fr-FR',opts||{weekday:'short',day:'numeric',month:'long',year:'numeric'});
 })();
 
 /* ── bloc 2 ───────────────────────────────────────────────────────── */
@@ -57,7 +40,7 @@
   const navBar=document.getElementById('top'),veil=document.getElementById('veil');
     if(!navBar) return;
   const trigs=[...document.querySelectorAll('.navlink[data-mega]')];
-  let openId=null,hoverTimer=null;
+  let openId=null,hoverTimer=null,survol=0;
   function showMega(id){
     document.querySelectorAll('.mega').forEach(m=>m.classList.toggle('on',m.id===id));
     trigs.forEach(t=>t.setAttribute('aria-expanded',String(t.dataset.mega===id)));
@@ -69,8 +52,11 @@
     veil.classList.remove('on');navBar.classList.remove('menu-open');openId=null;
   }
   trigs.forEach(t=>{
-    t.addEventListener('click',e=>{e.stopPropagation();openId===t.dataset.mega?hideMega():showMega(t.dataset.mega);});
-    t.addEventListener('mouseenter',()=>{if(matchMedia('(pointer:fine)').matches){clearTimeout(hoverTimer);showMega(t.dataset.mega);}});
+    t.addEventListener('click',e=>{e.stopPropagation();
+      /* Le survol vient d'ouvrir ce panneau : le clic ne doit pas le refermer. */
+      if(openId===t.dataset.mega&&Date.now()-survol<600)return;
+      openId===t.dataset.mega?hideMega():showMega(t.dataset.mega);});
+    t.addEventListener('mouseenter',()=>{if(matchMedia('(pointer:fine)').matches){clearTimeout(hoverTimer);if(openId!==t.dataset.mega)survol=Date.now();showMega(t.dataset.mega);}});
   });
   document.querySelectorAll('.mega').forEach(m=>{
     m.addEventListener('mouseenter',()=>clearTimeout(hoverTimer));
@@ -104,84 +90,90 @@
     hero.addEventListener('mouseleave',()=>{deck.style.setProperty('--ry','0deg');deck.style.setProperty('--rx','0deg');});
   }
 
-  const simC=document.getElementById('simC'),simF=document.getElementById('simF'),
-        simV=document.getElementById('simV');
-  function vehicule(){
-    const v=simV&&simV.querySelector('input:checked');
-    return v?v.value:'gt3';
+  /* ═══ réservation rapide : voiture, circuit, distance ═══ */
+  const rap=document.getElementById('rapide');
+  if(rap){
+    const D=window.DRS,selC=document.getElementById('rapC'),boxF=document.getElementById('rapF'),
+          prix=document.getElementById('rapP'),det=document.getElementById('rapD'),
+          cta=document.getElementById('rapCta'),note=document.getElementById('rapN');
+    let par=null;
+    const voiture=()=>rap.querySelector('input[name="rapv"]:checked').value;
+    /* Un circuit où la voiture choisie ne roule pas est désactivé, et la
+       sélection passe au premier circuit possible. */
+    function circuits(){
+      [...selC.options].forEach(o=>{
+        const n=par?(par[o.value]||[]).length:null, ok=D.offres(voiture(),o.value).length>0;
+        o.disabled=!ok;
+        o.textContent=D.circuits[o.value].court+(!ok?' (GT3 uniquement)':n===null?'':n?' ('+n+' date'+(n>1?'s':'')+')':' (sur demande)');
+      });
+      if(selC.selectedOptions[0].disabled)selC.value=[...selC.options].find(o=>!o.disabled).value;
+    }
+    function formules(){
+      const l=D.offres(voiture(),selC.value),c=boxF.querySelector('input:checked');
+      const km=c&&l.some(o=>o.km===+c.value)?+c.value:l[0].km;
+      boxF.innerHTML=l.map(o=>'<label><input type="radio" name="rapf" value="'+o.km+'"'+(o.km===km?' checked':'')+'><span>'+o.km+' km</span></label>').join('');
+    }
+    function total(){
+      const km=+boxF.querySelector('input:checked').value,s=selC.value,
+            o=D.offres(voiture(),s).find(x=>x.km===km);
+      prix.textContent=D.eur(o.prix);
+      det.textContent=D.detail(o,s);
+      const l=par&&(par[s]||[]);
+      /* Sans date ouverte, le tunnel n'a rien à proposer : le bouton appelle. */
+      if(l&&!l.length){
+        cta.textContent='Demander une date par téléphone';cta.setAttribute('href','tel:+33638685961');
+        note.textContent='Pas de date en ligne sur ce circuit pour le moment : nous en cherchons une avec vous.';
+      }else{
+        cta.textContent='Choisir ma date';cta.setAttribute('href','#reserver');
+        note.textContent=l?'Prochaine date : '+D.jour(l[0].date)+'. Aucun paiement en ligne.':'Aucun paiement en ligne. Réponse sous 24 heures.';
+      }
+      cta.dataset.voiture=voiture();cta.dataset.circuit=s;cta.dataset.km=km;
+    }
+    function tout(){circuits();formules();total();}
+    rap.addEventListener('change',e=>{if(e.target.name==='rapf')total();else tout();});
+    tout();
+    D.dates().then(d=>{par=d;tout();}).catch(()=>{});
+    /* Le bouton d'appel flottant ne recouvre pas le prix. */
+    const fab=document.querySelector('.callfab');
+    if(fab)new IntersectionObserver(es=>fab.classList.toggle('efface',es[0].isIntersecting)).observe(rap);
   }
-  /* En BMW, les circuits sans prix connu sont grisés plutôt que masqués :
-     le visiteur voit que le circuit existe, et qu'il se demande. */
-  function simCircuits(){
-    const bmw=vehicule()==='bmw';
-    const labels=[].slice.call(simC.querySelectorAll('label'));
-    let courantFerme=false;
-    labels.forEach(function(l){
-      const i=l.querySelector('input'),ouvert=!bmw||BMW.couvre(i.value);
-      l.classList.toggle('ferme',!ouvert);
-      i.disabled=!ouvert;
-      if(i.checked&&!ouvert)courantFerme=true;
+
+  /* ═══ dates en direct : cartes des circuits, compteur, pages circuit ═══ */
+  (function(){
+    const D=window.DRS,
+          nb=document.querySelectorAll('[data-nb-dates]'),
+          pro=document.querySelectorAll('[data-prochaine]'),
+          lis=document.querySelectorAll('[data-dates]');
+    /* Le tunnel n'a rien à proposer sur un circuit sans date : le bouton
+       appelle, au lieu d'ouvrir un calendrier vide. */
+    const liens=document.querySelectorAll('main a[href$="#reserver"][data-circuit]:not(#rapCta)');
+    if(!nb.length&&!pro.length&&!lis.length&&!liens.length)return;
+    D.dates().then(par=>{
+      const total=Object.values(par).reduce((a,l)=>a+l.length,0);
+      if(total)nb.forEach(e=>{e.textContent=total;const t=e.nextElementSibling;if(t&&t.dataset.apres)t.textContent=t.dataset.apres;});
+      pro.forEach(e=>{
+        const l=par[e.dataset.prochaine]||[];
+        e.textContent=l.length?l.length+' date'+(l.length>1?'s':'')+' · dès le '+D.jour(l[0].date,{day:'numeric',month:'short',year:'numeric'}):'Dates sur demande';
+      });
+      liens.forEach(a=>{
+        if((par[a.dataset.circuit]||[]).length)return;
+        const voisin=a.previousElementSibling;
+        if(voisin&&voisin.matches('.btn[href^="tel:"]')){a.remove();return;}
+        const suite=a.nextElementSibling;
+        a.href='tel:+33638685961';a.textContent='Appeler pour une date';a.removeAttribute('aria-label');
+        if(suite&&suite.matches('.btn[href^="tel:"]'))suite.remove();
+      });
+      lis.forEach(e=>{
+        const s=e.dataset.dates,l=par[s]||[];
+        e.innerHTML=l.length
+          ?l.map(x=>'<a class="jour" href="#reserver" data-circuit="'+s+'" data-date="'+x.date+'"><b>'+D.jour(x.date,{weekday:'long',day:'numeric',month:'long'})+'</b><span>'+x.date.slice(0,4)+' · Réserver</span></a>').join('')
+          :'<p class="sans-date">Aucune date ouverte en ligne pour le moment. Appelez-nous au <a href="tel:+33638685961">06 38 68 59 61</a> : nous en cherchons une avec vous.</p>';
+      });
+    }).catch(()=>{
+      pro.forEach(e=>{e.textContent='Dates sur demande';});
+      lis.forEach(e=>{e.innerHTML='<p class="sans-date">Le calendrier ne répond pas. Appelez-nous au <a href="tel:+33638685961">06 38 68 59 61</a>.</p>';});
     });
-    if(courantFerme){
-      const libre=simC.querySelector('input:not([disabled])');
-      if(libre)libre.checked=true;
-    }
-  }
-  function simOptions(){
-    const c=simC.querySelector('input:checked').value;
-    if(vehicule()==='bmw'){
-      simF.innerHTML='<p class="sim-dem">Les formules et les distances de la M3 '+
-        'se d\u00e9finissent avec nous\u00a0: nous vous envoyons le d\u00e9tail par retour.</p>';
-      return;
-    }
-    const o=GT3.offres(c);
-    const garde=simF.querySelector('input:checked');
-    const km=garde?parseInt(garde.value,10):null;
-    simF.innerHTML=o.map((x,i)=>{
-      const on=(km!==null&&x.km===km)||(km===null&&i===0);
-      return '<label><input type="radio" name="simf" value="'+x.km+'"'+(on?' checked':'')+
-             '><span>'+x.nom+' · '+x.km+' km</span></label>';
-    }).join('');
-    if(!simF.querySelector('input:checked')) simF.querySelector('input').checked=true;
-  }
-  function sync(){
-    const c=simC.querySelector('input:checked').value;
-    const cta=document.getElementById('simCta');
-    if(vehicule()==='bmw'){
-      const d=BMW.depuis(c);
-      document.getElementById('oV').textContent='BMW M3';
-      document.getElementById('oC').textContent=c;
-      document.getElementById('oF').textContent='\u00c0 d\u00e9finir avec nous';
-      document.getElementById('oT').textContent='\u2014';
-      document.getElementById('oI').textContent='D\u00e9tail envoy\u00e9 par retour';
-      document.getElementById('oP').textContent=d?('d\u00e8s '+GT3.eur(d)):'Nous consulter';
-      /* Le tunnel valide la distance contre la grille GT3 : une demande BMW
-         n'a donc rien à y faire tant que sa grille manque. Le bouton appelle. */
-      cta.textContent='Appeler pour l\u2019exp\u00e9rience BMW M3';
-      cta.setAttribute('href','tel:+33638685961');
-      document.getElementById('simNote').textContent=
-        'Aucun paiement en ligne. Les formules de la M3 se d\u00e9finissent par t\u00e9l\u00e9phone.';
-      return;
-    }
-    cta.setAttribute('href','#reserver');
-    document.getElementById('oV').textContent='911 GT3 992.2 Touring';
-    document.getElementById('simNote').textContent=
-      'Aucun paiement en ligne. Nous confirmons la disponibilit\u00e9 de la 992.2 sous 24 heures.';
-    const km=parseInt(simF.querySelector('input:checked').value,10);
-    const x=GT3.offres(c).find(v=>v.km===km)||GT3.offres(c)[0];
-    document.getElementById('oC').textContent=c;
-    document.getElementById('oF').textContent=x.nom;
-    document.getElementById('oT').textContent=x.km+' km';
-    document.getElementById('oI').textContent=GT3.compris(c);
-    document.getElementById('oP').textContent=GT3.eur(x.prix);
-    document.getElementById('simCta').textContent='Demander cette date — '+c.split(' —')[0];
-  }
-  if(simC&&simF){
-    simC.addEventListener('change',()=>{simOptions();sync();});
-    simF.addEventListener('change',sync);
-    if(simV)simV.addEventListener('change',()=>{simCircuits();simOptions();sync();});
-    simCircuits();simOptions();sync();
-  }
+  })();
 })();
 
 /* ── bloc 3 ───────────────────────────────────────────────────────── */
@@ -206,6 +198,10 @@
     function iso(dt){
       return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
     }
+    const D=window.DRS;
+    function voitureChoisie(){
+      return rv.querySelector('input[name="rvv"]:checked').value;
+    }
     function circuitChoisi(){
       const r=rv.querySelector('input[name="rvc"]:checked');
       return r?r.value:null;
@@ -222,13 +218,11 @@
     const STRICT=false;
     function chargerDates(){
       if(chargement)return chargement;
-      chargement=fetch('/api/dates',{headers:{accept:'application/json'}})
-        .then(function(r){ if(!r.ok)throw new Error('HTTP '+r.status); return r.json(); })
+      chargement=window.DRS.dates()
         .then(function(d){
           const par={};
-          (d.dates||[]).forEach(function(x){
-            if(!par[x.nom])par[x.nom]=new Map();
-            par[x.nom].set(x.date,x);
+          Object.keys(d).forEach(function(s){
+            par[window.DRS.circuits[s].nom]=new Map(d[s].map(function(x){return [x.date,x];}));
           });
           creneaux=par;
           datesPretes=true;finAttente();
@@ -239,6 +233,7 @@
         .catch(function(e){
           creneaux=null;
           datesPretes=true;finAttente();
+          filtrerCircuits();
           console.warn('[dates] disponibilités indisponibles :',e.message);
           majNote();
           drawCal();
@@ -275,17 +270,17 @@
       bNext.disabled=false;
     }
     function filtrerCircuits(){
-      if(!creneaux)return;
       const radios=[...rv.querySelectorAll('input[name="rvc"]')];
       let coche=null;
       radios.forEach(function(r){
-        const ouvert=!!creneaux[r.value];
+        const couvert=D.offres(voitureChoisie(),D.slug(r.value)).length>0;
+        const ouvert=couvert&&(!creneaux||!!creneaux[r.value]);
         const lab=r.closest('label');
         /* Un circuit sans date ouverte reste AFFICHÉ, grisé, non
-           sélectionnable, avec la mention « Nous consulter » : le visiteur
-           voit les 8 circuits du catalogue et sait quoi faire, au lieu de
+           sélectionnable, avec la mention « Nous consulter » (ou
+           « GT3 uniquement » si la M3 n'y roule pas) : le visiteur voit les 8 circuits du catalogue et sait quoi faire, au lieu de
            voir la liste se réduire sans explication. */
-        if(lab){lab.style.display='';lab.classList.toggle('ferme',!ouvert);}
+        if(lab){lab.style.display='';lab.classList.toggle('ferme',!ouvert);lab.classList.toggle('gt3seul',!couvert);}
         r.disabled=!ouvert;
         if(ouvert&&!coche)coche=r;
       });
@@ -350,14 +345,27 @@
     function fmt(dt){return dt?dt.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'—';}
 
     function openRV(pre){
+      pre=pre||{};
       lastFocus=document.activeElement;
       rv.classList.add('on');rvVeil.classList.add('on');document.body.classList.add('locked');
-      if(pre&&pre.circuit){const r=[...rv.querySelectorAll('input[name="rvc"]')].find(x=>x.value===pre.circuit);if(r)r.checked=true;}
-      if(pre&&pre.circuit){rvOptions();}
-      if(pre&&pre.km){const r=[...rv.querySelectorAll('input[name="rvf"]')].find(x=>x.value===String(pre.km));if(r)r.checked=true;}
+      picked=null;
+      if(pre.voiture){const r=rv.querySelector('input[name="rvv"][value="'+pre.voiture+'"]');if(r)r.checked=true;}
+      if(pre.circuit&&D.circuits[pre.circuit]){const r=[...rv.querySelectorAll('input[name="rvc"]')].find(x=>x.value===D.circuits[pre.circuit].nom);if(r)r.checked=true;}
       if(!datesPretes)debutAttente();
-      chargerDates();
-      rvOptions();go(0,true);drawCal();
+      filtrerCircuits();rvOptions();
+      if(pre.km){const r=rv.querySelector('input[name="rvf"][value="'+pre.km+'"]');if(r)r.checked=true;}
+      go(0,true);majNote();drawCal();
+      /* Circuit déjà choisi ailleurs sur la page : on ouvre directement sur
+         le calendrier, au mois de la date demandée ou de la première ouverte. */
+      chargerDates().then(function(){
+        const nom=circuitChoisi(),m=creneaux&&creneaux[nom];
+        if(!m||step!==0)return;
+        const jour=pre.date&&m.has(pre.date)?pre.date:[...m.keys()].sort()[0];
+        cur=new Date(jour+'T00:00:00');cur.setDate(1);
+        if(pre.date&&m.has(pre.date))picked=new Date(pre.date+'T00:00:00');
+        drawCal();
+        if(pre.circuit&&D.circuits[pre.circuit].nom===nom)go(1,true);
+      });
       idem=(crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(16).slice(2);
       ouverture=Date.now();
       sent=false;
@@ -411,39 +419,50 @@
 
     function rvOptions(){
       const box=document.getElementById('rvF');
-      const c=rv.querySelector('input[name="rvc"]:checked').value;
+      const slug=D.slug(circuitChoisi()),l=D.offres(voitureChoisie(),slug);
       const garde=box.querySelector('input:checked');
       const km=garde?parseInt(garde.value,10):null;
-      box.innerHTML=GT3.offres(c).map((x,i)=>{
+      box.innerHTML=l.map((x,i)=>{
         const on=(km!==null&&x.km===km)||(km===null&&i===0);
         return '<label class="wide"><input type="radio" name="rvf" value="'+x.km+'"'+(on?' checked':'')+'>'+
-          '<span class="face"><span class="tx"><b>'+x.nom+'</b><span>'+x.km+' km au volant · '+GT3.compris(c)+'</span></span>'+
-          '<span class="px">'+GT3.eur(x.prix)+'</span><span class="rd"></span></span></label>';
+          '<span class="face"><span class="tx"><b>'+x.km+' km</b><span>'+D.detail(x,slug)+'</span></span>'+
+          '<span class="px">'+D.eur(x.prix)+'</span><span class="rd"></span></span></label>';
       }).join('');
+      document.getElementById('rvCompris').textContent='Compris : '+D.compris(slug).toLowerCase()+'.';
       if(!box.querySelector('input:checked')) box.querySelector('input').checked=true;
+    }
+    rv.querySelectorAll('input[name="rvv"]').forEach(r=>r.addEventListener('change',function(){
+      filtrerCircuits();rvOptions();
+      if(creneaux&&picked&&!creneau(circuitChoisi(),picked))picked=null;
+      moisOuvert();majNote();drawCal();
+    }));
+    /* Changer de circuit mène au mois de sa première date : sinon le
+       calendrier s'ouvre sur un mois vide et semble en panne. */
+    function moisOuvert(){
+      const m=creneaux&&creneaux[circuitChoisi()];
+      if(m&&m.size&&!picked){cur=new Date([...m.keys()].sort()[0]+'T00:00:00');cur.setDate(1);}
     }
     rv.querySelectorAll('input[name="rvc"]').forEach(r=>r.addEventListener('change',function(){
       rvOptions();
       /* une date retenue sur le circuit précédent peut ne pas exister ici */
       if(creneaux&&picked&&!creneau(circuitChoisi(),picked))picked=null;
-      majNote();drawCal();
+      moisOuvert();majNote();drawCal();
     }));
     rv.querySelectorAll('.fld input').forEach(el=>el.addEventListener('input',()=>el.closest('.fld').classList.remove('bad')));
 
     function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
     function recap(){
-      const c=rv.querySelector('input[name="rvc"]:checked').value;
+      const c=circuitChoisi(),slug=D.slug(c),v=voitureChoisie();
       const km=parseInt(rv.querySelector('input[name="rvf"]:checked').value,10);
-      const x=GT3.offres(c).find(v=>v.km===km)||GT3.offres(c)[0];
+      const x=D.offres(v,slug).find(o=>o.km===km);
       const rows=[
-        ['Voiture','Porsche 911 GT3 992.2 Touring'],
+        ['Voiture',esc(D.voitures[v].nom)],
         ['Circuit',esc(c)],
-        ['Formule',esc(x.nom)],
-        ['Distance au volant',x.km+' km'],
+        ['Distance au volant',x.km+' km<br>'+D.detail(x,slug)],
         ['Date souhaitée',fmt(picked)],
         ['Flexibilité',esc(document.getElementById('rvFlex').value)],
         ['Accompagnants',esc(document.getElementById('rvPax').value)],
-        ['Compris',esc(GT3.compris(c))],
+        ['Compris',esc(D.compris(slug))],
         ['Pilote',esc(document.getElementById('rvPre').value)+' '+esc(document.getElementById('rvNom').value)],
         ['Expérience',esc(document.getElementById('rvNiv').value)],
         ['Contact',esc(document.getElementById('rvMail').value)+'<br>'+esc(document.getElementById('rvTel').value)]
@@ -452,14 +471,14 @@
       if(msg)rows.push(['Message',esc(msg)]);
       document.getElementById('rvBox').innerHTML=
         rows.map(r=>'<div class="rw"><span class="k">'+r[0]+'</span><span class="v">'+r[1]+'</span></div>').join('')+
-        '<div class="rw tt"><span class="k">Tarif TTC</span><span class="v">'+GT3.eur(x.prix)+'</span></div>';
+        '<div class="rw tt"><span class="k">Tarif TTC</span><span class="v">'+D.eur(x.prix)+'</span></div>';
     }
     function confirmer(){
       sent=true;
       document.getElementById('rvRecap').style.display='none';
       document.getElementById('rvDone').style.display='block';
       document.getElementById('rvDoneMsg').textContent=
-        'Merci '+document.getElementById('rvPre').value.trim()+'. Nous vérifions la disponibilité de la 992.2 pour le '+fmt(picked)+' et revenons vers vous sous 24 heures à '+document.getElementById('rvMail').value.trim()+'.';
+        'Merci '+document.getElementById('rvPre').value.trim()+'. Nous vérifions la disponibilité de la '+D.voitures[voitureChoisie()].court+' pour le '+fmt(picked)+' et revenons vers vous sous 24 heures à '+document.getElementById('rvMail').value.trim()+'.';
       bPrev.style.visibility='hidden';bNext.textContent='Fermer';bNext.disabled=false;
     }
     function messageErreur(code,d){
@@ -498,6 +517,7 @@
         headers:{'content-type':'application/json','idempotency-key':idem},
         body:JSON.stringify({
           trackdayId:entree.id,
+          voiture:voitureChoisie(),
           km:km,
           prenom:document.getElementById('rvPre').value.trim(),
           nom:document.getElementById('rvNom').value.trim(),
@@ -514,7 +534,7 @@
         if(r.status===201){confirmer();return null;}
         if(r.status===409){
           picked=null;
-          chargement=null;creneaux=null;
+          chargement=null;creneaux=null;D.dates(true);
           chargerDates().then(function(){
             go(1);
             erreurDate('Ce créneau vient d\'être pris. Choisissez une autre date.');
@@ -540,23 +560,16 @@
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&rv.classList.contains('on'))closeRV();});
 
     /* tous les CTA de réservation ouvrent le tunnel */
-    document.querySelectorAll('a[href="#reserver"],a[href="/reservation/"]').forEach(a=>{
-      a.addEventListener('click',e=>{
-        /* En BMW le bouton du configurateur devient un appel : le laisser
-           ouvrir le tunnel enverrait une demande au tarif de la GT3. */
-        const v=document.querySelector('#simV input:checked');
-        if(a.id==='simCta'&&v&&v.value==='bmw') return;
-        e.preventDefault();
-        const s=document.getElementById('simC'),g=document.getElementById('simF');
-        const pre={};
-        if(s&&g&&a.id==='simCta'&&g.querySelector('input:checked')){
-          pre.circuit=s.querySelector('input:checked').value;
-          pre.km=g.querySelector('input:checked').value;
-        }
-        openRV(pre);});
+    /* Délégation : les dates des pages circuit arrivent après coup. La voiture,
+       le circuit, la distance et la date voulus voyagent en data-*. */
+    document.addEventListener('click',function(e){
+      const a=e.target.closest('a[href="#reserver"],a[href="/#reserver"]');
+      if(!a)return;
+      e.preventDefault();
+      const d=a.dataset;
+      openRV({voiture:d.voiture,circuit:d.circuit,km:d.km,date:d.date});
     });
-    /* Les pages réelles pointent « /#reserver » : sans cela, le visiteur
-       arrivait sur l'accueil, tunnel fermé, et devait recliquer. */
+    /* Lien reçu avec #reserver : le tunnel s'ouvre à l'arrivée. */
     if(location.hash==='#reserver')openRV({});
 
     drawCal();
@@ -669,88 +682,9 @@
 
 /* ── bloc 6 ───────────────────────────────────────────────────────── */
 (function(){
-  (function(){
-    const views=[...document.querySelectorAll('.view')];
-    if(!views.length) return;          /* page réelle : pas de routeur, pas de titre réécrit */
-    const routes=views.map(v=>v.dataset.route);
-    const TITRES={
-      '/':'Location voiture circuit GT3 992.2 — DRS Experience',
-      '/le-moniteur/':'Guillaume Léger — moniteur de pilotage sur circuit | DRS Experience'
-    };
-
-    /* ── déclaré AVANT toute utilisation : marque() est appelé dès le premier show() ── */
-    const liens=[...document.querySelectorAll('.top nav a[href^="#"],.top nav a[href="/le-moniteur/"]')];
-    function marque(){
-      const vue=document.querySelector('.view:not([hidden])');
-      if(!vue) return;
-      const route=vue.dataset.route;
-      liens.forEach(l=>l.classList.toggle('cur', l.getAttribute('href')===route));
-    }
-
-    const spy=new IntersectionObserver(es=>{
-      const vis=es.filter(e=>e.isIntersecting).sort((x,y)=>y.intersectionRatio-x.intersectionRatio)[0];
-      if(!vis) return;
-      const id='#'+vis.target.id;
-      liens.forEach(l=>{
-        const href=l.getAttribute('href');
-        if(href && href.startsWith('#')) l.classList.toggle('cur', href===id);
-      });
-    },{rootMargin:'-45% 0px -50% 0px',threshold:[0,.25,.5]});
-
-    function observer(){
-      spy.disconnect();
-      document.querySelectorAll('.view:not([hidden]) section[id]').forEach(s=>spy.observe(s));
-    }
-
-    function show(route,opts){
-      opts=opts||{};
-      const scroll=opts.scroll!==false, push=opts.push!==false;
-      if(routes.indexOf(route)===-1) route='/';
-      views.forEach(v=>{v.hidden = v.dataset.route!==route;});
-      document.title=TITRES[route]||document.title;
-      const c=document.querySelector('link[rel="canonical"]');
-      if(c) c.href='https://drs-experience.com'+route;
-      const vue=document.querySelector('.view:not([hidden])');
-      if(vue) vue.querySelectorAll('.rise').forEach(el=>el.classList.add('on'));
-      if(push && location.pathname!==route) history.pushState({route:route},'',route);
-      if(scroll) window.scrollTo({top:0,behavior:'auto'});
-      marque();
-      observer();
-    }
-
-    document.addEventListener('click',function(e){
-      const a=e.target.closest('a[href]');
-      if(!a) return;
-      const href=a.getAttribute('href');
-      if(!href||href.indexOf('http')===0||href.indexOf('tel:')===0||href.indexOf('mailto:')===0) return;
-      if(href.charAt(0)==='#' && href.length>1){
-        /* ancre visée dans une vue masquée : on affiche la vue avant de défiler */
-        const cible=document.getElementById(href.slice(1));
-        const vue=cible&&cible.closest('.view');
-        if(vue&&vue.hidden){
-          e.preventDefault();
-          show(vue.dataset.route,{scroll:false});
-          cible.scrollIntoView({block:'start'});
-        }
-        return;
-      }
-      if(routes.indexOf(href)!==-1){ e.preventDefault(); show(href); }
-    });
-
-    /* L'URL porte la route : /le-moniteur/ est servi par le catch-all et rendu
-       directement, donc indexable. Le hash reste accepté pour les anciens liens. */
-    function routeCourante(){
-      const p=location.pathname.replace(/\/*$/,'/')||'/';
-      if(routes.indexOf(p)!==-1) return p;
-      const h=location.hash.slice(1);
-      if(routes.indexOf(h)!==-1) return h;
-      return '/';
-    }
-
-    window.addEventListener('popstate',function(){ show(routeCourante(),{push:false}); });
-
-    show(routeCourante(),{scroll:false,push:false});
-  })();
+  /* page courante dans le menu */
+  const ici=location.pathname.replace(/\/*$/,'/');
+  document.querySelectorAll('.top nav a').forEach(a=>{if(a.getAttribute('href')===ici){a.classList.add('cur');a.setAttribute('aria-current','page');}});
 })();
 
 /* ── bloc 7 ───────────────────────────────────────────────────────── */

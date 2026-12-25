@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { isFullPage } from '@notionhq/client';
 import { notion, relireTrackday, reservationExistante, ProprieteManquante } from '@/lib/notion';
 import { PROP_RESERVATION, STATUT_RESERVATION, SYNC, propPlaces } from '@/lib/notion-map';
-import { tarif, compris } from '@/lib/circuits';
+import { tarif, compris, NOM_VOITURE } from '@/lib/circuits';
 import { creerEvenement, agendaConfigure } from '@/lib/calendar';
 import { mailClient, mailInterne, type Demande } from '@/lib/mail';
 import { reference } from '@/lib/reference';
@@ -14,6 +14,8 @@ export const dynamic = 'force-dynamic';
 
 const Body = z.object({
   trackdayId: z.string().min(1),
+  // Absente = GT3 : une page ouverte avant la mise à jour n'envoie pas ce champ.
+  voiture: z.enum(['gt3', 'bmw']).default('gt3'),
   km: z.number().int().positive(),
   prenom: z.string().min(1).max(60),
   nom: z.string().min(1).max(60),
@@ -32,6 +34,7 @@ type Reponse = {
   reference: string;
   date: string;
   circuit: string;
+  voiture: string;
   formule: string;
   tarif: number;
   /**
@@ -126,16 +129,20 @@ export async function POST(req: NextRequest) {
     }
 
     // ── 4. Tarif recalculé côté serveur. Toute valeur envoyée est ignorée. ──
-    const offre = tarif(t.circuit.palier, b.km);
+    const offre = tarif(t.circuit.palier, b.km, b.voiture);
     if (!offre) {
       return NextResponse.json(
-        { erreur: 'km_incompatible', message: `${b.km} km n'existe pas au palier ${t.circuit.palier}.` },
+        { erreur: 'km_incompatible', message: `${b.km} km n'est pas proposé en ${NOM_VOITURE[b.voiture]} à ${t.circuit.nom}.` },
         { status: 422 },
       );
     }
 
     // ── 5. Création de la page Réservations ──
-    const titre = `${b.prenom} ${b.nom} — ${t.circuit.nom} — ${t.date.split('-').reverse().join('/')}`;
+    // La base n'a pas de colonne « Voiture » : la voiture est écrite dans le
+    // titre, et dans la formule pour la M3 (Notion crée l'option au besoin).
+    const voiture = NOM_VOITURE[b.voiture];
+    const formule = b.voiture === 'bmw' ? `BMW M3 ${offre.km} km` : offre.nom;
+    const titre = `${b.prenom} ${b.nom} — ${b.voiture === 'bmw' ? 'BMW M3' : 'GT3'} — ${t.circuit.nom} — ${t.date.split('-').reverse().join('/')}`;
     const page = await notion().pages.create({
       parent: { database_id: env('NOTION_DB_RESERVATIONS') },
       properties: {
@@ -143,7 +150,7 @@ export async function POST(req: NextRequest) {
         [PROP_RESERVATION.trackday]: { relation: [{ id: t.id }] },
         [PROP_RESERVATION.date]: { date: { start: t.date } },
         [PROP_RESERVATION.circuit]: { select: { name: t.circuit.nom } },
-        [PROP_RESERVATION.formule]: { select: { name: offre.nom } },
+        [PROP_RESERVATION.formule]: { select: { name: formule } },
         [PROP_RESERVATION.distance]: { number: offre.km },
         [PROP_RESERVATION.tarif]: { number: offre.prix },
         [PROP_RESERVATION.prenom]: { rich_text: [{ text: { content: b.prenom } }] },
@@ -191,8 +198,9 @@ export async function POST(req: NextRequest) {
     const demande: Demande = {
       reference: ref,
       date: t.date,
+      voiture,
       circuit: t.circuit.nom,
-      formule: offre.nom,
+      formule,
       km: offre.km,
       tarif: offre.prix,
       compris: compris(t.circuit.palier),
@@ -221,12 +229,13 @@ export async function POST(req: NextRequest) {
       try {
         lienAgenda = await creerEvenement({
           date: t.date,
+          voiture,
           circuit: t.circuit.nom,
           palier: t.circuit.palier,
           prenom: b.prenom,
           nom: b.nom,
           km: offre.km,
-          formule: offre.nom,
+          formule,
           tarif: offre.prix,
           compris: compris(t.circuit.palier),
           email: b.email,
@@ -267,8 +276,9 @@ export async function POST(req: NextRequest) {
     const reponse: Reponse = {
       reference: ref,
       date: t.date,
+      voiture,
       circuit: t.circuit.nom,
-      formule: offre.nom,
+      formule,
       tarif: offre.prix,
       notifications: {
         mail: echecs.includes(SYNC.echecMail) ? 'echec' : 'ok',
@@ -278,7 +288,7 @@ export async function POST(req: NextRequest) {
 
     // Journal sans données personnelles (§9).
     console.log(
-      `[reservation] ${ref} circuit=${t.circuit.slug} date=${t.date} km=${offre.km} statut=${
+      `[reservation] ${ref} voiture=${b.voiture} circuit=${t.circuit.slug} date=${t.date} km=${offre.km} statut=${
         echecs.length ? echecs.join('+') : 'ok'
       }`,
     );

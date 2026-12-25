@@ -35,6 +35,7 @@ function agenda() {
 
 export type EvenementDemande = {
   date: string;
+  voiture: string;
   circuit: string;
   palier: Palier;
   prenom: string;
@@ -58,6 +59,7 @@ export async function creerEvenement(d: EvenementDemande): Promise<string | null
   lendemain.setUTCDate(lendemain.getUTCDate() + 1);
 
   const description = [
+    `Voiture : ${d.voiture}`,
     `Formule : ${d.formule} (${d.km} km)`,
     `Tarif TTC : ${d.tarif} €`,
     `Compris : ${d.compris}`,
@@ -76,7 +78,7 @@ export async function creerEvenement(d: EvenementDemande): Promise<string | null
   const r = await agenda().events.insert({
     calendarId: env('GOOGLE_CALENDAR_ID'),
     requestBody: {
-      summary: `GT3 992.2 — ${d.circuit} — ${d.prenom} ${d.nom} (${d.km} km)`,
+      summary: `${d.voiture} — ${d.circuit} — ${d.prenom} ${d.nom} (${d.km} km)`,
       location: d.circuit,
       description,
       colorId: COULEUR[d.palier],
