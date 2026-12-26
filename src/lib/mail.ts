@@ -80,6 +80,7 @@ async function envoyer(m: Envoi): Promise<void> {
 export type Demande = {
   reference: string;
   date: string;
+  voiture: string;
   circuit: string;
   formule: string;
   km: number;
@@ -142,14 +143,14 @@ function enTete(): string {
     <!-- Le filet passe par un div de 1px : une cellule avec height:1px est
          étirée par la hauteur de sa voisine et rend un pavé gris. -->
     <td width="22" style="padding:0;vertical-align:middle"><div style="height:1px;line-height:1px;font-size:1px;background:rgba(234,230,218,.45);overflow:hidden">&#8203;</div></td>
-    <td style="padding-left:9px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#A5A79B;vertical-align:middle">911 GT3 &middot; 992.2</td>
+    <td style="padding-left:9px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#A5A79B;vertical-align:middle">Location sur circuit</td>
   </tr></table>
 </td></tr>`;
 }
 
 function piedDePage(): string {
   return `<tr><td style="padding:18px 32px;background:#F8F7F2;border-top:1px solid ${TRAIT};color:${GRIS};font-size:11px;line-height:1.7">
-  DRS Experience &middot; Porsche 911 GT3 992.2 Touring &middot; <a href="tel:+33638685961" style="color:${GRIS};text-decoration:none">${TEL}</a><br>
+  DRS Experience &middot; Porsche 911 GT3 et BMW M3 sur circuit &middot; <a href="tel:+33638685961" style="color:${GRIS};text-decoration:none">${TEL}</a><br>
   <a href="https://drs-experience.com" style="color:${GRIS}">drs-experience.com</a>
 </td></tr>`;
 }
@@ -158,8 +159,9 @@ function piedDePage(): string {
 function carte(d: Demande): string {
   const blocs: Bloc[] = [
     { titre: 'Date souhaitée', valeur: dateLongue(d.date), fort: true },
+    { titre: 'Voiture', valeur: d.voiture },
     { titre: 'Circuit', valeur: d.circuit },
-    { titre: 'Formule', valeur: `${d.formule} · ${d.km} km au volant` },
+    { titre: 'Formule', valeur: `${d.km} km au volant` },
     { titre: 'Tarif TTC', valeur: euros(d.tarif), fort: true },
   ];
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${PAPIER};border:1px solid ${TRAIT}">
@@ -228,18 +230,20 @@ export async function mailClient(d: Demande): Promise<void> {
     `Nous avons bien reçu votre demande de roulage sur ${d.circuit}.`,
     '',
     `Date souhaitée : ${dateLongue(d.date)}`,
-    `Formule        : ${d.formule}, ${d.km} km au volant`,
+    `Voiture        : ${d.voiture}`,
+    `Circuit        : ${d.circuit}`,
+    `Formule        : ${d.km} km au volant`,
     `Tarif TTC      : ${euros(d.tarif)}`,
     `Compris        : ${d.compris}`,
     `Référence      : ${d.reference}`,
     '',
     "AUCUN PAIEMENT N'A ÉTÉ EFFECTUÉ.",
-    "Il s'agit d'une demande : nous vérifions la disponibilité de la 992.2",
+    "Il s'agit d'une demande : nous vérifions la disponibilité de la voiture",
     'et revenons vers vous sous 24 heures.',
     '',
     `Une question ? Appelez-nous au ${TEL}.`,
     '',
-    'DRS Experience — Porsche 911 GT3 992.2 Touring',
+    'DRS Experience — Porsche 911 GT3 et BMW M3 sur circuit',
     'https://drs-experience.com',
   ].join('\n');
 
@@ -249,7 +253,7 @@ export async function mailClient(d: Demande): Promise<void> {
     `<p style="margin:20px 0 10px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:${GRIS}">Compris dans la formule</p>`,
     `<p style="margin:0 0 22px;font-size:13px;line-height:1.6;color:${INK}">${echapper(d.compris)}</p>`,
     encadre(
-      `<b>Aucun paiement n'a été effectué.</b> Il s'agit d'une demande : nous vérifions la disponibilité de la 992.2 et revenons vers vous <b>sous 24 heures</b>.`,
+      `<b>Aucun paiement n'a été effectué.</b> Il s'agit d'une demande : nous vérifions la disponibilité de la voiture et revenons vers vous <b>sous 24 heures</b>.`,
     ),
     `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:24px"><tr>
       <td>${bouton(`tel:+33638685961`, 'Nous appeler')}</td>
@@ -303,10 +307,11 @@ export async function mailInterne(d: Demande): Promise<void> {
   await envoyer({
     to: destinataires,
     replyTo: d.email, // répondre au client en un clic
-    subject: `Nouvelle demande — ${d.circuit} — ${dateLongue(d.date)}`,
+    subject: `Nouvelle demande — ${d.voiture} — ${d.circuit} — ${dateLongue(d.date)}`,
     text: [
-      `NOUVELLE DEMANDE — ${d.circuit} — ${dateLongue(d.date)}`,
+      `NOUVELLE DEMANDE — ${d.voiture} — ${d.circuit} — ${dateLongue(d.date)}`,
       '',
+      `Voiture   : ${d.voiture}`,
       `Formule   : ${d.formule}, ${d.km} km`,
       `Tarif TTC : ${euros(d.tarif)}`,
       `Compris   : ${d.compris}`,
@@ -317,7 +322,7 @@ export async function mailInterne(d: Demande): Promise<void> {
       `Notion : ${d.lienNotion}`,
       ...(d.lienAgenda ? [`Agenda : ${d.lienAgenda}`] : []),
     ].join('\n'),
-    html: page(`Nouvelle demande — ${d.circuit}`, corps),
+    html: page(`Nouvelle demande — ${d.voiture} — ${d.circuit}`, corps),
   });
 }
 

@@ -1,0 +1,72 @@
+{
+  "_source": "Affiches GL Coaching Racing transmises par Guillaume Léger le 08/12/2026 (paliers A et B, deux voitures). Palier C (Paul Ricard, Spa) : affiche du 20/08/2026, GT3 seule. `prix` = prix à payer imprimé sur l'affiche ; `normal` = prix barré de la même affiche.",
+  "tarifEnVigueur": "prix",
+  "voitures": {
+    "gt3": {
+      "nom": "Porsche 911 GT3 992.2 Touring",
+      "court": "Porsche 911 GT3",
+      "url": "/location-porsche-gt3/",
+      "photo": "hero-fond.webp",
+      "alt": "La Porsche 911 GT3 992.2 Touring verte de DRS Experience, de trois quarts avant sur le circuit de Clastres",
+      "paliers": {
+        "A": [
+          { "km": 50, "prix": 860, "normal": 956, "format": "Demi-journée", "nom": "Initiation" },
+          { "km": 70, "prix": 1190, "normal": 1323, "format": "Demi-journée", "nom": "Découverte" },
+          { "km": 120, "prix": 1900, "normal": 2112, "nom": "Performance" },
+          { "km": 150, "prix": 2430, "normal": 2700, "nom": "Grand format" },
+          { "km": 200, "prix": 3190, "normal": 3545, "nom": "VIP GT3 Touring" }
+        ],
+        "B": [
+          { "km": 90, "prix": 2430, "normal": 2700, "format": "Demi-journée", "nom": "Découverte" },
+          { "km": 140, "prix": 3690, "normal": 4100, "nom": "Performance" },
+          { "km": 200, "prix": 4890, "normal": 5434, "format": "Duo", "nom": "VIP GT3 Touring" },
+          { "km": 300, "prix": 6500, "normal": 7223, "format": "Duo", "nom": "Exclusive" }
+        ],
+        "C": [
+          { "km": 90, "prix": 3490, "nom": "Découverte" },
+          { "km": 140, "prix": 4990, "nom": "Performance" },
+          { "km": 200, "prix": 6790, "nom": "VIP GT3 Touring" },
+          { "km": 300, "prix": 8990, "nom": "Exclusive" }
+        ]
+      }
+    },
+    "bmw": {
+      "nom": "BMW M3 F80",
+      "court": "BMW M3",
+      "url": "/experience-bmw/",
+      "photo": "bmw-clastres-1.webp",
+      "alt": "La BMW M3 F80 noire à bandes bleues de DRS Experience, de trois quarts avant sur le circuit de Clastres",
+      "paliers": {
+        "A": [
+          { "km": 30, "prix": 370, "normal": 411 },
+          { "km": 50, "prix": 690, "normal": 767 },
+          { "km": 70, "prix": 860, "normal": 956 },
+          { "km": 120, "prix": 1390, "normal": 1544 },
+          { "km": 150, "prix": 1690, "normal": 1878 },
+          { "km": 200, "prix": 2390, "normal": 2656 }
+        ],
+        "B": [
+          { "km": 90, "prix": 1990, "normal": 2212, "format": "Demi-journée" },
+          { "km": 140, "prix": 3100, "normal": 3445 },
+          { "km": 200, "prix": 3960, "normal": 4400 },
+          { "km": 300, "prix": 4990, "normal": 5545 }
+        ]
+      }
+    }
+  },
+  "paliers": {
+    "A": { "titre": "Petits circuits", "compris": ["Inscription piste", "Assurance", "Transport de la voiture", "Carburant", "Coaching embarqué", "Consommables"] },
+    "B": { "titre": "Grands circuits", "compris": ["Inscription piste", "Assurance", "Transport de la voiture", "Carburant", "Coaching embarqué", "Consommables"] },
+    "C": { "titre": "Paul Ricard et Spa", "compris": ["Inscription piste", "Transport de la voiture", "Carburant", "Coaching embarqué"] }
+  },
+  "circuits": {
+    "clastres": { "nom": "Clastres", "court": "Clastres", "palier": "A", "lieu": "Aisne", "longueur": 2.4, "virages": 13, "photo": "circuit-clastres.webp", "alt": "La Porsche 911 GT3 de DRS Experience sur le circuit de Clastres", "reelle": true },
+    "les-ecuyers": { "nom": "Les Écuyers", "court": "Les Écuyers", "palier": "A", "lieu": "Beuvardes · Aisne", "longueur": 3.5, "virages": 18, "photo": "bmw-clastres-2.webp", "alt": "La BMW M3 de DRS Experience en ligne droite, photo prise à Clastres" },
+    "la-ferte-gaucher": { "nom": "La Ferté-Gaucher", "court": "La Ferté-Gaucher", "palier": "A", "lieu": "Seine-et-Marne", "longueur": 3.6, "virages": 14, "photo": "circuit-la-ferte-gaucher.webp", "alt": "Voiture de course sur circuit, photo d'illustration" },
+    "dijon-prenois": { "nom": "Dijon-Prenois", "court": "Dijon-Prenois", "palier": "B", "lieu": "Côte-d'Or", "longueur": 3.801, "virages": 10, "photo": "circuit-dijon-prenois.webp", "alt": "Voiture de course sur circuit, photo d'illustration" },
+    "le-mans-bugatti": { "nom": "Le Bugatti — Le Mans", "court": "Le Mans Bugatti", "palier": "B", "lieu": "Sarthe", "longueur": 4.185, "virages": 13, "photo": "circuit-le-mans-bugatti.webp", "alt": "La Porsche 911 GT3 de DRS Experience sur le circuit Bugatti", "reelle": true, "sansPage": true },
+    "magny-cours": { "nom": "Magny-Cours", "court": "Magny-Cours GP", "palier": "B", "lieu": "Nièvre · Grand Prix", "longueur": 4.411, "virages": 17, "photo": "circuit-magny-cours.webp", "alt": "Voiture de course sur circuit, photo d'illustration" },
+    "le-castellet": { "nom": "Paul Ricard — Le Castellet", "court": "Paul Ricard", "palier": "C", "lieu": "Le Castellet · Var", "longueur": 5.842, "virages": 15, "photo": "circuit-paul-ricard.webp", "alt": "Voiture de course sur circuit, photo d'illustration" },
+    "spa-francorchamps": { "nom": "Spa-Francorchamps", "court": "Spa-Francorchamps", "palier": "C", "lieu": "Liège · Belgique", "longueur": 7.004, "virages": 19, "photo": "circuit-spa-francorchamps.webp", "alt": "Voiture de course sur circuit, photo d'illustration" }
+  }
+}

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { datesOuvertes } from '@/lib/notion';
-import { compris } from '@/lib/circuits';
+import { compris, offres } from '@/lib/circuits';
 import { EnvManquante } from '@/lib/env';
 import { ProprieteManquante } from '@/lib/notion';
 
@@ -23,6 +23,8 @@ export async function GET() {
       palier: t.circuit.palier,
       compris: compris(t.circuit.palier),
       offres: t.offres,
+      // La même date se réserve dans l'une ou l'autre voiture.
+      voitures: { gt3: t.offres, bmw: offres(t.circuit.palier, 'bmw') },
     }));
 
     return NextResponse.json(
