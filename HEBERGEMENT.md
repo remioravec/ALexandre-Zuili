@@ -1,4 +1,4 @@
-# Hébergement, domaine et DNS — état au 19/12/2026
+# Hébergement, domaine et DNS — état au 01/01/2027
 
 Relevé fait depuis la session de production, par interrogation directe des DNS
 publics (DNS-over-HTTPS), de l'API Vercel et des en-têtes du domaine. Aucune
@@ -21,6 +21,7 @@ lui-même déplacerait aussi la messagerie.
 | `www` | CNAME `007ffbb8fd5a60a9.vercel-dns-017.com.` → Vercel, redirigé en **308** vers l'apex |
 | MX | `mx1`, `mx2`, `mx3.mail.ovh.net` → **messagerie OVH** |
 | SPF | `v=spf1 include:mx.ovh.com -all` |
+| DMARC | **aucun** |
 | CAA | aucun |
 | Vérification Google | **aucune** (ni TXT, ni balise dans le HTML) |
 
@@ -41,9 +42,9 @@ aller pour toute opération sur le domaine lui-même.
 | Cache des assets | `public, max-age=31536000, immutable`, avec empreinte `?v=` à chaque build |
 
 **Un projet en double.** `a-lexandre-zuili` construit le même dépôt à chaque
-push mais ne sert **aucun domaine**. Il double le temps et le coût de chaque
-construction, et brouille la lecture des états de CI. Il peut être supprimé —
-le domaine est sur `apex-drive`.
+push mais ne sert **aucun domaine**. Depuis le 01/01/2027 il **ne construit plus
+rien** : son réglage « Ignored Build Step » vaut `exit 0` (réversible). Le
+supprimer reste possible et sans effet sur le site ; c'est à Rémi de le faire.
 
 ## Le transfert vers Vercel : pourquoi je ne l'ai pas fait
 
@@ -95,15 +96,27 @@ jamais été changé. Il est toujours exposé.
 
 La régénération se fait sur `notion.so/my-integrations` par un **propriétaire**
 de l'espace de travail, puis la nouvelle valeur est collée dans Vercel. Ce
-n'est pas faisable depuis cette session.
+n'est pas faisable sans ce compte. Revérifié le 01/01/2027 : inchangé. Aucun
+jeton n'a jamais été commité dans ce dépôt (historique complet contrôlé).
 
-## Ce qui n'est pas mesuré
+## Une seule visite chez OVH règle quatre points
 
-- `GA4_ID` est **vide dans le fichier servi en production** : aucun tag Google
-  n'est chargé, aucune visite n'est comptée depuis l'ouverture du site.
-- Aucune balise `google-site-verification` dans le HTML, aucun TXT de
-  vérification dans la zone : **Search Console n'est très probablement pas
-  vérifié** pour ce domaine.
+À faire par le titulaire du compte OVH qui porte `drs-experience.com`, dans la
+zone DNS et la messagerie du domaine :
 
-Conséquence directe sur le reporting : il n'existe ni base 2025, ni mesure
-2026. Voir `REPORTING-2026.md`.
+| Geste | Ce que ça règle |
+|---|---|
+| TXT à la racine : la valeur `google-site-verification=…` donnée par Search Console | Google : propriété validée, puis sitemap déposé |
+| TXT `_dmarc` : `v=DMARC1; p=none;` | le domaine déclare sa politique d'e-mail, sans rien bloquer |
+| Une adresse ou une redirection `contact@drs-experience.com` | l'e-mail de contact des mentions légales |
+| La même adresse autorisée à l'envoi | les confirmations ne partent plus de l'adresse du consultant |
+
+Ne toucher ni aux MX, ni au SPF, ni aux enregistrements A et `www`.
+
+## La mesure
+
+- **Visites** : Vercel Web Analytics activé le 01/01/2027, après accord du
+  visiteur. Aucune donnée avant cette date.
+- **Google Analytics** : `GA4_ID` toujours vide, n'est plus bloquant.
+- **Search Console** : propriété créée, **non validée** (voir ci-dessus).
+- **Bing et autres** : pages signalées par IndexNow, sans compte.

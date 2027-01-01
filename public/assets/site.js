@@ -475,6 +475,9 @@
     }
     function confirmer(){
       sent=true;
+      /* Demande comptée comme une page vue, sans aucune donnée du formulaire.
+         Sans accord de mesure, window.va n'existe pas et rien ne part. */
+      if(window.va)window.va('pageview',{route:'/demande-envoyee',path:'/demande-envoyee'});
       document.getElementById('rvRecap').style.display='none';
       document.getElementById('rvDone').style.display='block';
       document.getElementById('rvDoneMsg').textContent=
@@ -689,46 +692,51 @@
 
 /* ── bloc 7 ───────────────────────────────────────────────────────── */
 (function(){
-  /* ── Google Analytics 4 ────────────────────────────────────────────────
-     GA4_ID vide = aucun tag, aucun bandeau. Renseigner l'identifiant de flux
-     (G-XXXXXXXXXX) suffit à activer la mesure.                            */
+  /* ── Mesure d'audience ─────────────────────────────────────────────────
+     Rien ne se charge sans accord. L'accord active Vercel Web Analytics
+     (sans cookie) et, si GA4_ID est renseigné (G-XXXXXXXXXX), Google
+     Analytics 4 — à déclarer alors dans le bandeau et la page légale.     */
   (function(){
     var GA4_ID='';
-    if(!GA4_ID) return;
-
-    window.dataLayer=window.dataLayer||[];
-    function gtag(){dataLayer.push(arguments);}
-    window.gtag=gtag;
-    gtag('consent','default',{
-      ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',
-      analytics_storage:'denied',wait_for_update:500
-    });
-
-    var CLE='drs-consent', boite=document.getElementById('cookie'), choix=null;
+    /* Clé propre à cet outil : un accord ne vaut que pour ce qu'il décrit. */
+    var CLE='drs-mesure-1', boite=document.getElementById('cookie'), choix=null;
     try{ choix=localStorage.getItem(CLE); }catch(e){}
 
     function charge(){
-      if(document.getElementById('ga4-src')) return;
+      if(document.getElementById('va-src')) return;
+      window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};
       var s=document.createElement('script');
-      s.async=true; s.id='ga4-src';
-      s.src='https://www.googletagmanager.com/gtag/js?id='+GA4_ID;
+      s.defer=true; s.id='va-src'; s.src='/_vercel/insights/script.js';
       document.head.appendChild(s);
-      gtag('js',new Date());
-      gtag('config',GA4_ID,{anonymize_ip:true});
-    }
 
+      if(!GA4_ID) return;
+      window.dataLayer=window.dataLayer||[];
+      window.gtag=function(){window.dataLayer.push(arguments);};
+      var g=document.createElement('script');
+      g.async=true; g.src='https://www.googletagmanager.com/gtag/js?id='+GA4_ID;
+      document.head.appendChild(g);
+      window.gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+      window.gtag('js',new Date());
+      window.gtag('config',GA4_ID);
+    }
     function repond(ok){
-      try{ localStorage.setItem(CLE, ok?'ok':'non'); }catch(e){}
-      if(ok){ gtag('consent','update',{analytics_storage:'granted'}); charge(); }
-      if(boite) boite.hidden=true;
+      var avant=choix;
+      choix=ok?'ok':'non';
+      try{ localStorage.setItem(CLE,choix); }catch(e){}
+      boite.hidden=true;
+      if(ok) charge();
+      /* Retrait de l'accord : on recharge pour que l'outil ne tourne plus. */
+      else if(avant==='ok') location.reload();
     }
 
-    if(choix==='ok'){ gtag('consent','update',{analytics_storage:'granted'}); charge(); }
-    else if(choix!=='non' && boite){
-      boite.hidden=false;
+    if(boite){
       document.getElementById('ckOk').addEventListener('click',function(){repond(true);});
       document.getElementById('ckNo').addEventListener('click',function(){repond(false);});
+      var revoir=document.getElementById('ckRevoir');
+      if(revoir) revoir.addEventListener('click',function(){ boite.hidden=false; document.getElementById('ckNo').focus(); });
+      if(choix!=='ok'&&choix!=='non') boite.hidden=false;
     }
+    if(choix==='ok') charge();
   })();
 
   /* ═══ vidéos Instagram ════════════════════════════════════════════════

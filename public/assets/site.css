@@ -1166,9 +1166,19 @@ section[id],header[id]{scroll-margin-top:86px}
 .cookie-act{display:flex;gap:10px;margin-top:14px}
 .cookie button{font-family:var(--data);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:11px 18px;border:1px solid var(--line-2);background:transparent;color:var(--bone);cursor:pointer;transition:background .2s,color .2s}
 .cookie button:hover{background:var(--accent-soft)}
-.cookie .ck-ok{background:var(--bone);color:var(--oak-ink);border-color:var(--bone)}
-.cookie .ck-ok:hover{background:#fff}
-@media(max-width:600px){.cookie{left:12px;right:12px;bottom:12px;max-width:none}}
+.cookie p a{color:var(--bone);text-decoration:underline;text-underline-offset:3px}
+/* le tunnel ouvert passe avant le bandeau */
+body.locked .cookie{visibility:hidden}
+@media(max-width:1100px){
+  /* une seule rangée : la réservation reste utilisable derrière */
+  .cookie{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));max-width:none;padding:8px 8px 8px 14px;display:flex;align-items:center;gap:10px}
+  .cookie[hidden]{display:none}
+  .cookie p{flex:1;font-size:13px;line-height:1.35}
+  .cookie p span{display:none}
+  .cookie-act{margin-top:0;gap:6px;flex:none}
+  .cookie button{min-height:44px;padding:0 10px;font-size:10px;letter-spacing:.08em}
+  body:has(.cookie:not([hidden])) .callfab{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
 
 /* ═══ pages réelles (T21) ═══════════════════════════════════════════════ */
 .texte{max-width:72ch}
