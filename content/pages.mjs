@@ -689,7 +689,7 @@ ${lire('./gt3-details.html')}
     <h1 class="rise">Mentions légales</h1>
     <div class="brief rise">
       <p>Informations publiées en application de l'article 6 III de la loi n°&nbsp;2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique, et du règlement (UE) 2016/679 (RGPD).</p>
-      <p class="maj">Dernière mise à jour&nbsp;: 12 novembre 2026.</p>
+      <p class="maj">Dernière mise à jour&nbsp;: 1<sup>er</sup> janvier 2027.</p>
     </div>
   </div>
 </section>
@@ -744,17 +744,16 @@ ${lire('./gt3-details.html')}
   <div class="shell">
     <div class="hd rise"><h2>Données personnelles</h2></div>
     <div class="rise texte">
-      <p><b>Ce que le formulaire de réservation collecte.</b> Prénom, nom, adresse électronique, numéro de téléphone, expérience du circuit, souplesse sur la date, nombre d'accompagnants, et le message libre que vous choisissez d'écrire. Aucun autre champ n'est demandé, et aucune donnée bancaire ne transite par ce site&nbsp;: la demande de réservation ne déclenche aucun paiement en ligne.</p>
+      <p><b>Ce que le formulaire de réservation collecte.</b> La voiture, le circuit, la distance et la date choisis, puis prénom, nom, adresse électronique, numéro de téléphone, expérience du circuit, souplesse sur la date, nombre d'accompagnants, et le message libre que vous choisissez d'écrire. Aucun autre champ n'est demandé, et aucune donnée bancaire ne transite par ce site&nbsp;: la demande de réservation ne déclenche aucun paiement en ligne.</p>
       <p><b>Pourquoi.</b> Traiter votre demande de réservation, vous recontacter pour la confirmer, et organiser la journée sur le circuit. Base légale&nbsp;: l'exécution du contrat, ou les mesures précontractuelles prises à votre demande (article 6.1.b du RGPD).</p>
-      <p><b>À qui elles sont transmises.</b> Aux seuls prestataires techniques nécessaires au traitement de la demande&nbsp;:</p>
+      <p><b>À qui elles sont transmises.</b> Votre demande est lue par l'équipe DRS Experience, par le moniteur et par le prestataire qui gère le site. Elle passe par les prestataires techniques suivants&nbsp;:</p>
       <ul class="liste">
         <li><b>Notion Labs, Inc.</b> (États-Unis) — enregistrement de la demande de réservation&nbsp;;</li>
-        <li><b>Google</b> — inscription de la journée à l'agenda et envoi des courriels de confirmation&nbsp;;</li>
-        <li><b>Upstash, Inc.</b> — limitation technique des envois abusifs&nbsp;;</li>
+        <li><b>Google</b> — envoi des courriels de confirmation&nbsp;;</li>
         <li><b>Vercel Inc.</b> — hébergement du site et journaux techniques.</li>
       </ul>
       <p>Ces prestataires sont établis hors de l'Union européenne ou y recourent à des infrastructures situées hors de l'Union&nbsp;: vos données font donc l'objet d'un transfert hors UE, encadré par les clauses contractuelles types de la Commission européenne.</p>
-      <p><b>Protection contre les abus.</b> Pour empêcher l'envoi massif de fausses demandes, votre adresse IP et votre adresse électronique sont comptabilisées de façon temporaire&nbsp;: au plus 5 envois par adresse IP sur 10 minutes et 3 par adresse électronique sur une heure. Ces compteurs expirent d'eux-mêmes au terme de ces durées.</p>
+      <p><b>Protection contre les abus.</b> Pour empêcher l'envoi massif de fausses demandes, votre adresse IP et votre adresse électronique sont comptabilisées de façon temporaire, dans la mémoire du serveur&nbsp;: au plus 5 envois par adresse IP sur 10 minutes et 3 par adresse électronique sur une heure. Ces compteurs expirent d'eux-mêmes au terme de ces durées.</p>
       <p><b>Durée de conservation</b> de la demande de réservation&nbsp;: <b class="acompleter">à compléter</b>.</p>
       <p><b>Vos droits.</b> Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité sur vos données. Pour les exercer, écrivez à l'adresse de contact indiquée plus haut. Vous pouvez également introduire une réclamation auprès de la <a href="https://www.cnil.fr" rel="nofollow noopener">CNIL</a>.</p>
     </div>
@@ -765,7 +764,8 @@ ${lire('./gt3-details.html')}
   <div class="shell">
     <div class="hd rise"><h2>Cookies et mesure d'audience</h2></div>
     <div class="rise texte">
-      <p>Au 12 novembre 2026, <b>ce site ne dépose aucun cookie de mesure d'audience ni de publicité</b>&nbsp;: aucun outil de statistiques n'y est actif, et aucun consentement n'est donc demandé.</p>
+      <p>Au 1<sup>er</sup> janvier 2027, <b>ce site ne dépose aucun cookie de mesure d'audience ni de publicité</b>&nbsp;: aucun outil de statistiques n'y est actif, et aucun consentement n'est donc demandé.</p>
+      <p><b>Contenus chargés chez des tiers.</b> Les polices de caractères sont chargées depuis les serveurs de Google (Google Fonts)&nbsp;: votre navigateur lui transmet votre adresse IP à cette occasion. Les vidéos du moniteur viennent d'Instagram et ne se chargent que si vous cliquez pour les lire&nbsp;; Instagram peut alors déposer ses propres cookies.</p>
       <p>Si une mesure d'audience est ajoutée plus tard, elle sera soumise à votre consentement préalable, recueilli par un bandeau, et refusée par défaut jusqu'à ce que vous l'acceptiez. Cette page sera mise à jour en conséquence.</p>
     </div>
   </div>

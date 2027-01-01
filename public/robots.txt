@@ -1,11 +1,9 @@
 User-agent: *
 Allow: /
 
-# Les sections non construites sont servies par le catch-all : elles
-# rendraient la page d'accueil sous une autre URL, donc du contenu dupliqué.
-Disallow: /formules/
-Disallow: /circuits/
-Disallow: /reservation/
+# Toutes les pages du sitemap sont réelles. Les anciennes adresses
+# (/formules/, /reservation/) redirigent : ne pas les bloquer, sinon Google
+# ne voit jamais la redirection.
 Disallow: /api/
 
 Sitemap: https://drs-experience.com/sitemap.xml
