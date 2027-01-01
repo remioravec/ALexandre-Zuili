@@ -1,5 +1,11 @@
 # Reporting DRS Experience — baseline de lancement, décembre 2026
 
+> **Mise à jour du 01/01/2027.** La mesure des visites est en place depuis ce
+> jour (Vercel Web Analytics, après accord du visiteur) : le premier mois
+> exploitable est janvier 2027. Search Console reste à valider chez OVH. Les
+> positions Google ci-dessous datent du 19/12/2026 et n'ont pas été relevées à
+> nouveau.
+
 ## Pourquoi ce n'est pas un « 2025 vs 2026 »
 
 La comparaison demandée n'a pas d'objet, et il vaut mieux le dire que de

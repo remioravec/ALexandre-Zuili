@@ -5,5 +5,5 @@
  */
 export function reference(pageId: string): string {
   const hex = pageId.replace(/-/g, '').slice(-6).toUpperCase();
-  return `GT3-${hex}`;
+  return `DRS-${hex}`;
 }

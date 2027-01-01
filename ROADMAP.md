@@ -1,4 +1,4 @@
-# Roadmap DRS Experience — novembre et décembre 2026
+# Roadmap DRS Experience — clôture 2026
 
 Suivi des travaux du site [drs-experience.com](https://drs-experience.com/).
 
@@ -18,10 +18,10 @@ manque et auprès de qui.
 
 | | |
 |---|---|
-| Dernière mise à jour | 19/12/2026 (photos publiées, bandeau retiré) |
+| Dernière mise à jour | 01/01/2027 (clôture 2026, blocages repris un par un) |
 | Production | `claude/vercel-setup-branding-hu3aks` → Vercel (projet `apex-drive`) |
 | Novembre | **6 / 6 terminées** |
-| Décembre | **8 / 12 terminées**, 4 en attente d'un tiers |
+| Décembre | **20 lignes sur 23 terminées, closes ou contournées**, 3 en attente d'un tiers (D7, D11, D21) |
 
 ---
 
@@ -48,17 +48,23 @@ manque et auprès de qui.
 | D4 | Expérience BMW : tarifs, page, choix du véhicule au configurateur | **terminé** 19/12 | [/experience-bmw/](https://drs-experience.com/experience-bmw/) · [configurateur](https://drs-experience.com/#simulateur) |
 | D5 | Hébergement, domaine, DNS, transfert Vercel | **terminé** 19/12 | [HEBERGEMENT.md](./HEBERGEMENT.md) |
 | D6 | Reporting 2025 vs 2026 | **terminé** 19/12 | Sans objet en l'état : rien n'est mesuré (voir D11). Baseline de lancement produite à la place. |
-| D7 | Les dix champs d'identité de la page légale | **en attente — Alexandre** | Dénomination, forme juridique, capital, siège, RCS/SIREN, TVA, directeur de la publication, e-mail de contact, durée de conservation, médiateur. Dès qu'ils arrivent : les écrire dans `content/pages.mjs`, retirer `noindex: true`, ajouter l'URL au sitemap. |
+| D7 | Les dix champs d'identité de la page légale | **en attente — Alexandre** | Le reste est prêt : tout se remplit dans `content/editeur.json`, la page s'ouvre seule à l'indexation une fois complète. Les droits RGPD s'exercent déjà par téléphone. |
 | D8 | Les photos Spyk Photo sur la page BMW | **terminé** 19/12 | L'archive livrée contient **trois** photos de la voiture, pas cinq : les deux autres fichiers sont les encarts publicitaires du photographe. La page de restrictions de Spyk Photo réserve l'illustration d'un site professionnel aux détenteurs d'un **certificat de cession** ; **Rémi a confirmé le 19/12 que l'accord est détenu**, et la publication a été faite sur cette base. Le filigrane « SPYK PHOTO » est **conservé** et le crédit porté sous la galerie. En ligne : [image d'en-tête + galerie](https://drs-experience.com/experience-bmw/) et la carte M3 de l'accueil. |
 | D9 | La désignation exacte du véhicule BMW | **terminé** 19/12 | Tranché **sur la voiture**, pas sur le nom du dossier : la photo `IMG_3299` montre l'**écusson M3** sur le coffre, à côté du logo BMW, et **quatre sorties d'échappement**. C'est une **BMW M3**. Le dossier du photographe, « BMW 3-4 F30 Noir », se trompe. Le site écrit « BMW M3 » et **jamais « F80 »** : la génération est déduite, pas lue. `MODELE_BMW` dans `src/lib/circuits.ts`. **Complété le 25/12** : les affiches de Guillaume Léger du 08/12 écrivent « BMW M3 F80 », le site reprend ce nom. |
 | D10 | Brancher la BMW sur le tunnel de réservation | **terminé** 25/12 | Grille reçue (affiches du 08/12/2026). Une seule source de prix : `content/catalogue.json`, puis `npm run pages`. La voiture est écrite dans le titre Notion, la formule, l'agenda et les mails. |
-| D11 | Installer GA4 et vérifier Search Console | **en attente — comptes** | `GA4_ID` est **vide en production** : aucun tag n'est chargé, aucune audience n'est mesurée depuis l'ouverture du site. Aucune balise `google-site-verification`, aucun TXT de vérification dans les DNS. Il faut un identifiant de flux GA4 et un accès Search Console. |
-| D12 | Vidéo Ferrari 296 : garder ou remplacer | **en attente — arbitrage Rémi** | La deuxième des trois vidéos Instagram montre une Ferrari 296, pas la Porsche. Elle met en valeur le moniteur, pas la voiture louée. |
+| D11 | Search Console | **en attente — titulaire du compte OVH** | Propriété créée, non validée. La validation automatique est refusée à notre connexion Google. Il faut un TXT dans la zone OVH, voir [HEBERGEMENT.md](./HEBERGEMENT.md). GA4 n'est plus bloquant, voir D18. |
+| D12 | Vidéo Ferrari 296 | **clos** 01/01 | Gardée : Rémi a fourni lui-même le lien des trois vidéos. Elle illustre le moniteur. |
 | D13 | Site centré sur la réservation, deux voitures, tous les circuits | **terminé** 25/12 | Accueil = voiture, circuit, distance, date. Pages `/tarifs/`, `/circuits/` et une page par circuit, dates lues dans Notion. Le détail GT3 est passé sur `/location-porsche-gt3/`. |
 | D14 | Le Mans : plus de publicité de stage | **terminé** 25/12 | `/stage-de-pilotage/le-mans/` retirée et redirigée. Le Bugatti reste proposé **en location** seulement, sans page dédiée : à valider par Guillaume. |
-| D15 | Prix affichés | **à valider — Guillaume** | Le site affiche le prix à payer des affiches (GT3 860 €, M3 370 €), pas le prix barré. Pour basculer : `"tarifEnVigueur": "normal"` dans `content/catalogue.json`, puis `npm run pages`. |
-| D16 | Montant de la caution et conditions d'assurance | **en attente — Guillaume** | Le site dit que l'assurance est comprise et que la caution est précisée avant de confirmer. Aucun montant n'est écrit. |
-| D17 | Dates aux Écuyers et à La Ferté-Gaucher | **en attente — Guillaume** | Aucune date cochée dans Notion : le site propose d'appeler. |
+| D15 | Prix affichés | **contourné** | Le site affiche le prix à payer des affiches du 08/12, seule grille écrite reçue. Si Guillaume revient au prix barré : une ligne dans `content/catalogue.json`. |
+| D16 | Montant de la caution | **contourné** | Le site dit qu'une caution est demandée et que son montant est donné avant de confirmer. À compléter si Guillaume donne un montant. |
+| D17 | Dates aux Écuyers et à La Ferté-Gaucher | **contourné** | Les deux pages proposent d'appeler. Cocher la case « DRS Expérience » sur une date Notion suffit à l'afficher. |
+| D18 | Mesurer les visites sans attendre GA4 | **terminé** 01/01 | Vercel Web Analytics, gratuit, sans cookie, après accord. Les demandes envoyées sont comptées. |
+| D19 | Prouver la réservation M3 sans écrire au client | **terminé** 01/01 | `npm run essai` : M3 et GT3 de bout en bout, avec doublures locales de Notion et du serveur d'e-mail. Seul le passage dans la vraie base Notion n'est pas couvert. |
+| D20 | `robots.txt`, mentions légales, dépendances | **terminé** 01/01 | [PR #16](https://github.com/remioravec/ALexandre-Zuili/pull/16). Plus de faille critique connue. |
+| D21 | Jeton Notion exposé à régénérer | **en attente — propriétaire de l'espace Notion** | Voir [HEBERGEMENT.md](./HEBERGEMENT.md). |
+| D22 | Signaler les pages aux moteurs | **terminé** 01/01 | IndexNow (Bing et autres) : `npm run indexnow`. Google reste lié à D11. |
+| D23 | Projet Vercel en double | **neutralisé** 01/01 | `a-lexandre-zuili` ne construit plus. Suppression au choix de Rémi. |
 
 ---
 
@@ -79,24 +85,11 @@ Trois des cinq fichiers sont des photos : `IMG_3615` (trois quarts avant,
 image d'en-tête), `IMG_3036` (filé de profil) et `IMG_3299` (arrière en appui).
 Les deux autres sont les encarts du photographe.
 
-## Ce qui n'est pas dans la roadmap mais devrait l'être
+## Relevé du 18/12, soldé
 
-Relevé le 18/12/2026, non traité faute d'arbitrage :
-
-- **Quinze liens internes mènent à des URL qui n'existent pas.** `/circuits/`,
-  les six `/circuits/<circuit>/`, les cinq `/formules/<formule>/`,
-  `/reservation/` et `/location-voiture-circuit/` sont servis par la
-  réécriture attrape-tout : le visiteur qui clique « Voir tous les circuits »
-  revient sur l'accueil, avec `/circuits/` dans la barre d'adresse. Le
-  `robots.txt` interdit déjà `/formules/`, `/circuits/` et `/reservation/`,
-  donc l'index de Google est préservé — c'est un défaut d'usage, pas de
-  référencement. Deux issues : créer ces pages, ou faire pointer les liens
-  vers les ancres existantes (`/#circuits`, `/#formules`, `/#reserver`).
-- **Toute URL inconnue répond 200 avec l'accueil**, y compris une faute de
-  frappe. Corollaire du point précédent.
-- **Le projet Vercel `a-lexandre-zuili` double chaque construction** sans
-  servir aucun domaine. Le domaine est sur `apex-drive`. Le supprimer
-  économiserait la moitié des constructions.
-- **Les clients reçoivent leurs confirmations de `administration@remi-oravec.fr`**
-  (Gmail réécrit l'expéditeur avec le compte authentifié). L'adresse du
-  consultant est donc visible par les clients d'Alexandre.
+- Quinze liens internes vers des pages absentes : **corrigé** le 25/12, les
+  pages existent ou redirigent.
+- Toute adresse inconnue répondait 200 : **corrigé** le 25/12, vraie page 404.
+- Projet Vercel en double : **neutralisé** le 01/01 (D23).
+- Confirmations envoyées depuis l'adresse du consultant : **ouvert**, demande une
+  adresse `@drs-experience.com` chez OVH.

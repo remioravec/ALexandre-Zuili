@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { catalogue, tableau, listeCompris, cartesCircuits, longueur, eur, des, urlCircuit } from './blocs.mjs';
+import { editeur, editeurComplet, sirenLisible, champ } from './editeur.mjs';
 
 const lire = (f) => readFileSync(new URL(f, import.meta.url), 'utf8');
 const { circuits, voitures } = catalogue;
@@ -678,10 +679,9 @@ ${lire('./gt3-details.html')}
     description:
       "Mentions légales du site drs-experience.com : éditeur, hébergeur, données collectées par le formulaire de réservation, cookies, droits des visiteurs.",
     fil: [{ nom: 'Mentions légales' }],
-    /* La page reste hors index tant que l'identité de l'éditeur n'est pas
-       renseignée : mieux vaut une page légale non indexée qu'une page légale
-       incomplète référencée. À retirer dès que les champs sont remplis. */
-    noindex: true,
+    /* La page reste hors index tant que content/editeur.json est incomplet :
+       mieux vaut une page légale non indexée qu'une page incomplète référencée. */
+    noindex: !editeurComplet,
     corps: `
 <section class="band">
   <div class="shell">
@@ -700,15 +700,15 @@ ${lire('./gt3-details.html')}
     <div class="rise texte">
       <p>Le site <b>drs-experience.com</b> est édité par&nbsp;:</p>
       <ul class="liste">
-        <li><b>Dénomination sociale</b>&nbsp;: <b class="acompleter">à compléter</b></li>
-        <li><b>Forme juridique</b>&nbsp;: <b class="acompleter">à compléter</b></li>
-        <li><b>Capital social</b>&nbsp;: <b class="acompleter">à compléter</b></li>
-        <li><b>Siège social</b>&nbsp;: <b class="acompleter">à compléter</b></li>
-        <li><b>Immatriculation</b>&nbsp;: RCS et numéro SIREN — <b class="acompleter">à compléter</b></li>
-        <li><b>Numéro de TVA intracommunautaire</b>&nbsp;: <b class="acompleter">à compléter</b></li>
-        <li><b>Directeur de la publication</b>&nbsp;: <b class="acompleter">à compléter</b></li>
+        <li><b>Dénomination sociale</b>&nbsp;: ${champ(editeur.denomination)}</li>
+        <li><b>Forme juridique</b>&nbsp;: ${champ(editeur.formeJuridique)}</li>
+        <li><b>Capital social</b>&nbsp;: ${champ(editeur.capital)}</li>
+        <li><b>Siège social</b>&nbsp;: ${champ(editeur.siege)}</li>
+        <li><b>Immatriculation</b>&nbsp;: ${editeur.rcsVille && sirenLisible ? `RCS ${champ(editeur.rcsVille)} ${sirenLisible}` : `RCS et numéro SIREN — ${champ('')}`}</li>
+        <li><b>Numéro de TVA intracommunautaire</b>&nbsp;: ${champ(editeur.tva)}</li>
+        <li><b>Directeur de la publication</b>&nbsp;: ${champ(editeur.directeurPublication)}</li>
         <li><b>Téléphone</b>&nbsp;: <a href="tel:+33638685961">06 38 68 59 61</a></li>
-        <li><b>Adresse électronique de contact</b>&nbsp;: <b class="acompleter">à compléter</b></li>
+        <li><b>Adresse électronique de contact</b>&nbsp;: ${champ(editeur.email)}</li>
       </ul>
       <p>Les prestations de conduite accompagnée sur circuit sont encadrées par un moniteur professionnel&nbsp;: <b>Guillaume Léger</b>. Le détail de ses qualifications figure sur la page <a href="/le-moniteur/">Le moniteur</a>.</p>
     </div>
@@ -750,23 +750,24 @@ ${lire('./gt3-details.html')}
       <ul class="liste">
         <li><b>Notion Labs, Inc.</b> (États-Unis) — enregistrement de la demande de réservation&nbsp;;</li>
         <li><b>Google</b> — envoi des courriels de confirmation&nbsp;;</li>
-        <li><b>Vercel Inc.</b> — hébergement du site et journaux techniques.</li>
+        <li><b>Vercel Inc.</b> — hébergement du site, journaux techniques et, si vous l'acceptez, mesure d'audience.</li>
       </ul>
       <p>Ces prestataires sont établis hors de l'Union européenne ou y recourent à des infrastructures situées hors de l'Union&nbsp;: vos données font donc l'objet d'un transfert hors UE, encadré par les clauses contractuelles types de la Commission européenne.</p>
       <p><b>Protection contre les abus.</b> Pour empêcher l'envoi massif de fausses demandes, votre adresse IP et votre adresse électronique sont comptabilisées de façon temporaire, dans la mémoire du serveur&nbsp;: au plus 5 envois par adresse IP sur 10 minutes et 3 par adresse électronique sur une heure. Ces compteurs expirent d'eux-mêmes au terme de ces durées.</p>
-      <p><b>Durée de conservation</b> de la demande de réservation&nbsp;: <b class="acompleter">à compléter</b>.</p>
-      <p><b>Vos droits.</b> Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité sur vos données. Pour les exercer, écrivez à l'adresse de contact indiquée plus haut. Vous pouvez également introduire une réclamation auprès de la <a href="https://www.cnil.fr" rel="nofollow noopener">CNIL</a>.</p>
+      <p><b>Durée de conservation</b> de la demande de réservation&nbsp;: ${champ(editeur.conservation)}.</p>
+      <p><b>Vos droits.</b> Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité sur vos données. Pour les exercer, appelez le <a href="tel:+33638685961">06 38 68 59 61</a>${editeur.email ? ` ou écrivez à ${champ(editeur.email)}` : ''}, en précisant le nom et la date de votre demande de réservation. Vous pouvez également introduire une réclamation auprès de la <a href="https://www.cnil.fr" rel="nofollow noopener">CNIL</a>.</p>
     </div>
   </div>
 </section>
 
 <section class="band">
   <div class="shell">
-    <div class="hd rise"><h2>Cookies et mesure d'audience</h2></div>
+    <div class="hd rise" id="mesure"><h2>Cookies et mesure d'audience</h2></div>
     <div class="rise texte">
-      <p>Au 1<sup>er</sup> janvier 2027, <b>ce site ne dépose aucun cookie de mesure d'audience ni de publicité</b>&nbsp;: aucun outil de statistiques n'y est actif, et aucun consentement n'est donc demandé.</p>
+      <p><b>Ce site ne dépose aucun cookie de mesure d'audience ni de publicité.</b></p>
+      <p><b>Mesure d'audience.</b> Si vous l'acceptez dans le bandeau, et seulement dans ce cas, l'outil Vercel Web Analytics compte les pages vues et les demandes de réservation envoyées. Il enregistre la page, la provenance, le pays et la ville approximatifs, l'appareil et le navigateur, sans cookie et sans votre nom ni vos coordonnées. Le contenu de votre demande ne lui est jamais transmis.</p>
+      <p>Votre choix est gardé dans votre navigateur, sur cet appareil. Vous pouvez le changer à tout moment&nbsp;: <button type="button" class="btn btn-2" id="ckRevoir">Modifier mon choix</button></p>
       <p><b>Contenus chargés chez des tiers.</b> Les polices de caractères sont chargées depuis les serveurs de Google (Google Fonts)&nbsp;: votre navigateur lui transmet votre adresse IP à cette occasion. Les vidéos du moniteur viennent d'Instagram et ne se chargent que si vous cliquez pour les lire&nbsp;; Instagram peut alors déposer ses propres cookies.</p>
-      <p>Si une mesure d'audience est ajoutée plus tard, elle sera soumise à votre consentement préalable, recueilli par un bandeau, et refusée par défaut jusqu'à ce que vous l'acceptiez. Cette page sera mise à jour en conséquence.</p>
     </div>
   </div>
 </section>
@@ -775,7 +776,7 @@ ${lire('./gt3-details.html')}
   <div class="shell">
     <div class="hd rise"><h2>Médiation de la consommation et litiges</h2></div>
     <div class="rise texte">
-      <p>Conformément à l'article L.&nbsp;612-1 du code de la consommation, tout consommateur a le droit de recourir gratuitement à un médiateur de la consommation en vue de la résolution amiable d'un litige l'opposant à un professionnel. Médiateur compétent pour l'éditeur&nbsp;: <b class="acompleter">à compléter</b>.</p>
+      <p>Conformément à l'article L.&nbsp;612-1 du code de la consommation, tout consommateur a le droit de recourir gratuitement à un médiateur de la consommation en vue de la résolution amiable d'un litige l'opposant à un professionnel. Médiateur compétent pour l'éditeur&nbsp;: ${champ(editeur.mediateur)}.</p>
       <p>Le présent site est soumis au droit français.</p>
     </div>
   </div>
